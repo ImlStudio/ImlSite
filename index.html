@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IML Group, accueil</title>
+<link rel="icon" href="assets/logo-iml.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}
+a:hover{color:#C8A97E}
+a:focus-visible{outline:2px solid #C8A97E;outline-offset:3px}
+html{scroll-snap-type:y proximity}
+@media (prefers-reduced-motion: reduce){*{transition:none !important}html{scroll-snap-type:none}}
+</style>
+<style>[v-cloak]{display:none}</style>
+</head>
+<body>
+<div id="app" v-scope v-cloak>
+<div style="font-family: Jost, 'Helvetica Neue', Arial, sans-serif; color: #14243B; background: #FFFFFF; font-weight: 400; font-size: 17px; line-height: 1.6">
+
+<section aria-label="Film du groupe" style="position: relative; height: 780px; background: #0D1828; color: #FFFFFF; display: flex; flex-direction: column; overflow: hidden">
+<template v-for="h in heroVideos">
+<video :data-hero="h.id" :src="h.src" :poster="h.poster" :autoplay="true" :muted="true" :loop="true" :playsinline="true" preload="auto" aria-hidden="true" @loadeddata="vplay($event)" :style="`position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; opacity: ${h.opacity}; transition: opacity 1500ms ease`"></video>
+</template>
+<div aria-hidden="true" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(13, 24, 40, 0.42)"></div>
+<header style="position: relative; z-index: 2">
+<div style="max-width: 1280px; margin: 0 auto; padding: 20px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+<a href="index.html" aria-label="IML Group, accueil" style="display: flex; align-items: center"><img src="assets/logo-iml-blanc.png" alt="IML Group" style="height: 60px; width: auto; display: block"></a>
+<nav aria-label="Navigation principale" style="display: flex; flex-wrap: wrap; gap: 8px 32px; font-size: 15px; letter-spacing: 0.04em">
+<a href="groupe.html">Le Groupe</a>
+<a href="engagements.html">Nos engagements</a>
+<a href="equipes.html">Nos équipes</a>
+<a href="marques.html">Nos marques</a>
+<a href="actualites.html">Actualités</a>
+</nav>
+<a href="mailto:contact@imlgroup.fr" style="border: 1px solid #C8A97E; color: #C8A97E; padding: 12px 26px; font-size: 14px; letter-spacing: 0.06em; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center">Contact</a>
+</div>
+</header>
+<div style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; text-align: center; padding: 0 32px 64px; gap: 28px; position: relative; z-index: 1">
+<p style="margin: 0; font-size: 22px; font-weight: 300; letter-spacing: 0.3em">VOYAGER, VIVRE, SE PARFUMER, BIEN DORMIR</p>
+<a href="#qui" style="display: inline-flex; flex-direction: column; align-items: center; gap: 10px; font-size: 15px; letter-spacing: 0.12em; min-height: 44px">
+<span style="border: 1px solid #FFFFFF; padding: 14px 40px">Explorer</span>
+<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 9l6 6 6-6"></path></svg>
+</a>
+</div>
+</section>
+
+<section id="qui">
+<div style="max-width: 1280px; margin: 0 auto; padding: 112px 32px; display: flex; flex-wrap: wrap; gap: 72px; align-items: center">
+<div style="flex: 1 1 420px; min-width: 0">
+<h1 style="margin: 0 0 28px; font-weight: 300; font-size: 48px; line-height: 1.12">Une histoire de famille, de la valise au parfum</h1>
+<p style="margin: 0 0 20px; color: #3E4A60; max-width: 36em">Tout commence en 1976, quand la famille Taieb fonde GYL et dessine ses premières valises. Le savoir-faire acquis dans la bagagerie donne naissance à d’autres marques, puis ouvre la voie à de nouveaux univers : le petit électroménager et l’eau, la parfumerie, la literie, le textile, et bientôt la climatisation.</p>
+<p style="margin: 0 0 36px; color: #3E4A60; max-width: 36em">De grandes maisons nous confient aussi leurs licences, de la maroquinerie au textile en passant par le parfum. Depuis notre siège parisien, nous faisons vivre toutes ces marques avec la même exigence : des produits qui durent, au juste prix.</p>
+<a href="groupe.html" style="background: #14243B; color: #FFFFFF; padding: 14px 28px; font-size: 15px; font-weight: 500; letter-spacing: 0.04em; min-height: 48px; box-sizing: border-box; display: inline-flex; align-items: center">Qui sommes-nous</a>
+</div>
+<figure style="flex: 1 1 420px; max-width: 540px; margin: 0"><img src="assets/archive-gyl-1976.jpg" alt="Archive GYL : des hommes chargent des valises à l’arrière d’une camionnette, années 1970" style="display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: cover"><figcaption style="margin-top: 12px; font-size: 14px; color: #56627A">Les débuts de GYL, archives de la famille Taieb.</figcaption></figure>
+</div>
+</section>
+
+<section aria-label="Nos univers" @mouseleave="reset($event)" :style="`position: relative; overflow: hidden; background: ${bg}; transition: background-color 450ms ease; color: #FFFFFF; scroll-snap-align: start; scroll-snap-stop: normal`">
+<template v-for="v in videos">
+<video :data-id="v.id" :src="v.src" :poster="v.poster" :autoplay="true" :muted="true" :loop="true" :playsinline="true" preload="auto" aria-hidden="true" @loadeddata="vplay($event)" :style="`position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; opacity: ${v.videoOpacity}; transition: opacity 600ms ease`"></video>
+</template>
+<div aria-hidden="true" :style="`position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(13, 24, 40, 0.38); opacity: ${veil}; transition: opacity 600ms ease`"></div>
+<div style="position: relative; z-index: 2; max-width: 1280px; margin: 0 auto; padding: 0 32px; display: flex; flex-wrap: wrap; min-height: 760px">
+<template v-for="item in univers">
+<a :href="item.href" @mouseenter="item.enter($event)" @focus="item.enter($event)" :style="`flex: 1 1 180px; display: flex; flex-direction: column; justify-content: flex-end; padding: 96px 20px 64px 0; box-sizing: border-box; opacity: ${item.opacity}; transition: opacity 300ms ease`">
+<span style="font-size: 28px; font-weight: 300; line-height: 1.15; margin-bottom: 12px">{{ item.name }}</span>
+<span style="font-size: 12px; letter-spacing: 0.1em; line-height: 1.6; color: #DDE3EC; margin-bottom: 24px; min-height: 3.2em">{{ item.brands }}</span>
+<span style="font-size: 15px; font-weight: 500; border-bottom: 1px solid #FFFFFF; align-self: flex-start; padding-bottom: 4px">Découvrir</span>
+</a>
+</template>
+</div>
+</section>
+
+<section>
+<div style="max-width: 1280px; margin: 0 auto; padding: 112px 32px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px; margin-bottom: 48px">
+<h2 style="margin: 0; font-weight: 300; font-size: 40px; line-height: 1.15">Actualités</h2>
+<a href="actualites.html" style="display: inline-flex; align-items: center; min-height: 44px; border-bottom: 1px solid #14243B; font-weight: 500">Toutes les actualités</a>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px 32px">
+<article><img src="assets/m-hellokitty.jpg" alt="Valises GYL x Hello Kitty noires et roses" style="display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover"><p style="margin: 20px 0 6px; font-size: 14px; color: #56627A">Licence</p><h3 style="margin: 0; font-size: 22px; font-weight: 400; line-height: 1.3">GYL x Hello Kitty : une collection de valises en édition spéciale</h3></article>
+<article><img src="assets/m-mdp.jpg" alt="Flacons Maison des Parfumeurs" style="display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover"><p style="margin: 20px 0 6px; font-size: 14px; color: #56627A">Parfumerie</p><h3 style="margin: 0; font-size: 22px; font-weight: 400; line-height: 1.3">Maison des Parfumeurs dévoile trois nouvelles eaux de parfum</h3></article>
+<article><img src="assets/article-clim.jpg" alt="Climatisation murale et télécommande" style="display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover"><p style="margin: 20px 0 6px; font-size: 14px; color: #56627A">Groupe</p><h3 style="margin: 0; font-size: 22px; font-weight: 400; line-height: 1.3">IML Group prépare son arrivée dans la climatisation</h3></article>
+</div>
+</div>
+</section>
+
+<section id="partenaires" style="background: #EDF0F4">
+<div style="max-width: 1280px; margin: 0 auto; padding: 120px 32px; display: flex; flex-wrap: wrap; gap: 40px 72px; align-items: flex-end; justify-content: space-between">
+<div style="flex: 1 1 520px; min-width: 0"><h2 style="margin: 0 0 20px; font-weight: 300; font-size: 40px">Distributeurs et concédants</h2><p style="margin: 0; font-size: 20px; color: #3E4A60; max-width: 32em">Une marque exclusive pour votre réseau, ou une licence en bagagerie, maroquinerie, textile, literie ou parfumerie : parlons de votre projet.</p></div>
+<a href="mailto:contact@imlgroup.fr" style="background: #14243B; color: #FFFFFF; padding: 14px 28px; font-size: 15px; font-weight: 500; min-height: 48px; box-sizing: border-box; display: inline-flex; align-items: center">Nous contacter</a>
+</div>
+</section>
+
+<footer id="contact" style="background: #0D1828; color: #C3CCDA; font-size: 15px">
+<div style="max-width: 1280px; margin: 0 auto; padding: 88px 32px 48px; display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 48px 32px">
+<div><a href="index.html" aria-label="IML Group, retour à l’accueil" style="display: inline-block"><img src="assets/logo-iml-blanc.png" alt="IML Group" style="height: 72px; width: auto; display: block"></a></div>
+<div><p style="margin: 0 0 14px; color: #FFFFFF; font-weight: 500"><a href="groupe.html">Le Groupe</a></p><p style="margin: 0 0 8px"><a href="groupe.html#qui">Qui sommes-nous</a></p><p style="margin: 0 0 8px"><a href="groupe.html#histoire">Notre histoire</a></p></div>
+<div><p style="margin: 0 0 14px; color: #FFFFFF; font-weight: 500"><a href="engagements.html">Nos engagements</a></p><p style="margin: 0 0 8px"><a href="engagements.html#demarche">Notre démarche</a></p><p style="margin: 0 0 8px"><a href="engagements.html#valeurs">Nos valeurs</a></p></div>
+<div><p style="margin: 0 0 14px; color: #FFFFFF; font-weight: 500"><a href="equipes.html">Nos équipes</a></p><p style="margin: 0 0 8px"><a href="equipes.html#departements">Nos départements</a></p><p style="margin: 0 0 8px"><a href="equipes.html#rejoindre">Nous rejoindre</a></p></div>
+<div><p style="margin: 0 0 14px; color: #FFFFFF; font-weight: 500"><a href="marques.html">Nos marques</a></p><p style="margin: 0 0 8px"><a href="marques.html#bagagerie">Bagagerie</a></p><p style="margin: 0 0 8px"><a href="marques.html#parfumerie">Parfumerie</a></p><p style="margin: 0 0 8px"><a href="marques.html#epcs">EPCS</a></p><p style="margin: 0 0 8px"><a href="marques.html#xwater">X-Water</a></p><p style="margin: 0 0 8px"><a href="marques.html#literie">Literie</a></p><p style="margin: 0 0 8px"><a href="marques.html#textile">Textile</a></p><p style="margin: 0 0 8px"><a href="marques.html#climatisation">Climatisation</a></p><p style="margin: 0 0 8px"><a href="marques.html#licences">Licences</a></p></div>
+<div><p style="margin: 0 0 14px; color: #FFFFFF; font-weight: 500"><a href="actualites.html">Actualités</a></p><p style="margin: 0 0 8px"><a href="actualites.html#articles">Tous les articles</a></p></div>
+<div><p style="margin: 0 0 14px; color: #FFFFFF; font-weight: 500">Contact</p><p style="margin: 0 0 8px">50 rue Raynouard<br>75016 Paris</p><p style="margin: 0 0 8px"><a href="mailto:contact@imlgroup.fr">contact@imlgroup.fr</a></p><p style="margin: 0"><a href="https://www.linkedin.com">LinkedIn</a></p></div>
+</div>
+<div style="max-width: 1280px; margin: 0 auto; padding: 24px 32px 40px; border-top: 1px solid #22324D; display: flex; flex-wrap: wrap; gap: 8px 32px; font-size: 13px; color: #A9B4C6">
+<span>© 2026 IML Group</span><a href="#contact">Mentions légales</a><a href="#contact">Politique de confidentialité</a>
+</div>
+</footer>
+
+</div>
+</div>
+<script src="assets/petite-vue.iife.js"></script>
+<script>
+class DCLogic { constructor() { this.state = {}; } setState(p) { Object.assign(this.state, p); } }
+class Component extends DCLogic {
+componentDidMount() {
+this.ids = ['bagagerie', 'parfumerie', 'epcs', 'literie', 'textile', 'climatisation'];
+const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+this.seek('bagagerie');
+this.heroIds = ['bagagerie', 'parfumerie', 'epcs', 'literie', 'textile'];
+this.heroSeek('bagagerie');
+if (!reduce) {
+this.heroTimer = setInterval(() => {
+const st = this.state || {};
+const cur = st.hero || 'bagagerie';
+const next = this.heroIds[(this.heroIds.indexOf(cur) + 1) % this.heroIds.length];
+this.heroSeek(next);
+this.setState({ hero: next });
+}, 6000);
+}
+if (!reduce) {
+this.timer = setInterval(() => {
+const st = this.state || {};
+if (st.active) return;
+const cur = st.auto || 'bagagerie';
+const next = this.ids[(this.ids.indexOf(cur) + 1) % this.ids.length];
+this.seek(next);
+this.setState({ auto: next });
+}, 6000);
+}
+}
+componentWillUnmount() {
+if (this.timer) clearInterval(this.timer);
+if (this.heroTimer) clearInterval(this.heroTimer);
+}
+heroSeek(id) {
+const v = document.querySelector('video[data-hero="' + id + '"]');
+if (!v) return;
+try { v.currentTime = 2; } catch (err) {}
+v.muted = true;
+const p = v.play();
+if (p && p.catch) p.catch(() => {});
+}
+seek(id) {
+const v = document.querySelector('video[data-id="' + id + '"]');
+if (!v) return;
+try { v.currentTime = 2; } catch (err) {}
+v.muted = true;
+const p = v.play();
+if (p && p.catch) p.catch(() => {});
+}
+renderVals() {
+const list = [
+{ id: 'bagagerie', name: 'Bagagerie', brands: 'GYL, MURANO, ITALERI, RAFALE, TRAVEL WORLD', href: 'marques.html#bagagerie', src: 'assets/univers-bagagerie.mp4', poster: 'assets/univers-bagagerie.jpg' , bg: '#1E3150' },
+{ id: 'parfumerie', name: 'Parfumerie', brands: 'MAISON DES PARFUMEURS', href: 'marques.html#parfumerie', src: 'assets/univers-parfumerie.mp4', poster: 'assets/univers-parfumerie.jpg' , bg: '#3A2A40' },
+{ id: 'epcs', name: 'EPCS', brands: 'LUMEA, X-WATER, X-LUMIX', href: 'marques.html#epcs', src: 'assets/univers-epcs.mp4', poster: 'assets/univers-epcs.jpg' , bg: '#183C45' },
+{ id: 'literie', name: 'Literie', brands: 'LUMEA, MORPHEA, MAXIM\u2019S', href: 'marques.html#literie', bg: '#22283F', src: 'assets/univers-literie.mp4', poster: 'assets/univers-literie.jpg' },
+{ id: 'textile', name: 'Textile', brands: 'PIERRE CARDIN, NAF NAF', href: 'marques.html#textile', bg: '#2F3048', src: 'assets/univers-textile.mp4', poster: 'assets/univers-textile.jpg' },
+{ id: 'climatisation', name: 'Climatisation', brands: 'BIENTÔT', href: 'marques.html#climatisation', bg: '#1D3A4F' }
+];
+const st = this.state || {};
+const active = st.active || null;
+const shown = active || st.auto || 'bagagerie';
+const cur = list.find((u) => u.id === shown);
+const heroShown = st.hero || 'bagagerie';
+return {
+heroVideos: list.filter((u) => u.src).map((u) => ({ id: u.id, src: u.src, poster: u.poster, opacity: heroShown === u.id ? '1' : '0' })),
+bg: cur ? cur.bg : '#0D1828',
+videos: list.filter((u) => u.src).map((u) => ({ ...u, videoOpacity: shown === u.id ? '1' : '0' })),
+veil: cur && cur.src ? '1' : '0',
+vplay: (e) => { const el = e.target; el.muted = true; const p = el.play(); if (p && p.catch) p.catch(() => {}); },
+reset: () => this.setState({ active: null, auto: shown }),
+univers: list.map((u) => ({
+...u,
+videoOpacity: shown === u.id ? '1' : '0',
+opacity: shown === u.id ? '1' : (active ? '0.15' : '0.3'),
+enter: () => {
+if (shown !== u.id) this.seek(u.id);
+this.setState({ active: u.id });
+}
+}))
+};
+}
+}
+(function () {
+const comp = new Component();
+comp.state = PetiteVue.reactive(comp.state || {});
+const keys = Object.keys(comp.renderVals() || {});
+const scope = {};
+keys.forEach((k) => Object.defineProperty(scope, k, { enumerable: true, get: () => comp.renderVals()[k], set: () => {} }));
+PetiteVue.createApp(scope).mount('#app');
+if (comp.componentDidMount) setTimeout(() => comp.componentDidMount(), 0);
+})();
+</script>
+</body>
+</html>
