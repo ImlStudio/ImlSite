@@ -42,7 +42,7 @@ html{scroll-snap-type:y proximity}
 <div style="position: relative; z-index: 1; flex: 1; max-width: 1280px; width: 100%; margin: 0 auto; padding: 0 32px 80px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: flex-end">
 <p style="margin: 0 0 20px; font-size: 15px; color: #A9B4C6"><a href="index.html">Accueil</a> / Nos marques</p>
 <h1 style="margin: 0 0 24px; font-weight: 300; font-size: 64px; line-height: 1.06; max-width: 15ch">Des marques qui vous accompagnent.</h1>
-<p style="margin: 0; font-size: 20px; color: #DDE3EC; max-width: 34em">Six univers, neuf marques et cinq licences, de la valise à la literie.</p>
+<p style="margin: 0; font-size: 20px; color: #DDE3EC; max-width: 34em">Six univers, neuf Maisons et cinq licences : de la valise à la literie, des objets pensés pour durer.</p>
 </div>
 </section>
 
@@ -83,7 +83,7 @@ html{scroll-snap-type:y proximity}
 <section id="epcs" aria-label="EPCS" @mouseleave="epcs.reset($event)" :style="`position: relative; overflow: hidden; min-height: min(100vh, 960px); color: #FFFFFF; scroll-snap-align: start; display: flex; flex-wrap: wrap; transition: background-color 450ms ease; background: ${epcs.bg}`">
 <template v-for="im in epcs.layers"><img :src="im.src" alt="" aria-hidden="true" :style="`position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; opacity: ${im.opacity}; transition: opacity 600ms ease`"></template>
 <div aria-hidden="true" :style="`position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(13, 24, 40, 0.6); opacity: ${epcs.veil}; transition: opacity 600ms ease`"></div>
-<div style="position: absolute; top: 72px; left: 0; padding-left: max(32px, calc((100vw - 1280px) / 2)); pointer-events: none; z-index: 2"><h2 style="margin: 0 0 12px; font-weight: 300; font-size: 44px; line-height: 1.05">EPCS</h2><p style="margin: 0; font-size: 17px; color: #DDE3EC; max-width: 22em">Le petit électroménager du quotidien.</p></div>
+<div style="position: absolute; top: 72px; left: 0; padding-left: max(32px, calc((100vw - 1280px) / 2)); pointer-events: none; z-index: 2"><h2 style="margin: 0 0 12px; font-weight: 300; font-size: 44px; line-height: 1.05">EPCS</h2><p style="margin: 0; font-size: 17px; color: #DDE3EC; max-width: 22em">Le petit électroménager, pensé pour simplifier le quotidien.</p></div>
 <p style="position: absolute; top: 80px; right: 0; padding-right: max(32px, calc((100vw - 1280px) / 2)); margin: 0; font-size: 13px; color: #C3CCDA; max-width: 22em; text-align: right; pointer-events: none; z-index: 2">{{ epcs.visual }}</p>
 <div style="position: relative; z-index: 1; flex: 1 1 100%; display: flex; flex-wrap: wrap; padding-left: max(32px, calc((100vw - 1280px) / 2)); padding-right: max(32px, calc((100vw - 1280px) / 2)); box-sizing: border-box">
 <template v-for="b in epcs.items">
@@ -131,7 +131,7 @@ html{scroll-snap-type:y proximity}
 <section id="textile" aria-label="Textile" @mouseleave="tex.reset($event)" :style="`position: relative; overflow: hidden; min-height: min(100vh, 960px); color: #FFFFFF; scroll-snap-align: start; display: flex; flex-wrap: wrap; transition: background-color 450ms ease; background: ${tex.bg}`">
 <template v-for="im in tex.layers"><img :src="im.src" alt="" aria-hidden="true" :style="`position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; opacity: ${im.opacity}; transition: opacity 600ms ease`"></template>
 <div aria-hidden="true" :style="`position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(13, 24, 40, 0.6); opacity: ${tex.veil}; transition: opacity 600ms ease`"></div>
-<div style="position: absolute; top: 72px; left: 0; padding-left: max(32px, calc((100vw - 1280px) / 2)); pointer-events: none; z-index: 2"><h2 style="margin: 0 0 12px; font-weight: 300; font-size: 44px; line-height: 1.05">Textile</h2><p style="margin: 0; font-size: 17px; color: #DDE3EC; max-width: 22em">Des collections textiles pour de grandes maisons.</p></div>
+<div style="position: absolute; top: 72px; left: 0; padding-left: max(32px, calc((100vw - 1280px) / 2)); pointer-events: none; z-index: 2"><h2 style="margin: 0 0 12px; font-weight: 300; font-size: 44px; line-height: 1.05">Textile</h2><p style="margin: 0; font-size: 17px; color: #DDE3EC; max-width: 22em">Des accessoires textiles signés par de grandes maisons.</p></div>
 <p style="position: absolute; top: 80px; right: 0; padding-right: max(32px, calc((100vw - 1280px) / 2)); margin: 0; font-size: 13px; color: #C3CCDA; max-width: 22em; text-align: right; pointer-events: none; z-index: 2">{{ tex.visual }}</p>
 <div style="position: relative; z-index: 1; flex: 1 1 100%; display: flex; flex-wrap: wrap; padding-left: max(32px, calc((100vw - 1280px) / 2)); padding-right: max(32px, calc((100vw - 1280px) / 2)); box-sizing: border-box">
 <template v-for="b in tex.items">
@@ -177,15 +177,15 @@ html{scroll-snap-type:y proximity}
 <footer id="contact" style="background: #0D1828; color: #C3CCDA; font-size: 15px">
 <div style="max-width: 1280px; margin: 0 auto; padding: 88px 32px 48px; display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 48px 32px">
 <div><a href="index.html" aria-label="IML Group, retour à l’accueil" style="display: inline-block"><img src="assets/logo-iml-blanc.png" alt="IML Group" style="height: 72px; width: auto; display: block"></a></div>
-<div><p style="margin: 0 0 14px; color: #FFFFFF; font-weight: 500"><a href="groupe.html">Le Groupe</a></p><p style="margin: 0 0 8px"><a href="groupe.html#qui">Qui sommes-nous</a></p><p style="margin: 0 0 8px"><a href="groupe.html#histoire">Notre histoire</a></p></div>
-<div><p style="margin: 0 0 14px; color: #FFFFFF; font-weight: 500"><a href="engagements.html">Nos engagements</a></p><p style="margin: 0 0 8px"><a href="engagements.html#demarche">Notre démarche</a></p><p style="margin: 0 0 8px"><a href="engagements.html#valeurs">Nos valeurs</a></p></div>
-<div><p style="margin: 0 0 14px; color: #FFFFFF; font-weight: 500"><a href="equipes.html">Nos équipes</a></p><p style="margin: 0 0 8px"><a href="equipes.html#departements">Nos départements</a></p><p style="margin: 0 0 8px"><a href="equipes.html#rejoindre">Nous rejoindre</a></p></div>
+<div><p style="margin: 0 0 14px; color: #FFFFFF; font-weight: 500"><a href="groupe.html">Le Groupe</a></p><p style="margin: 0 0 8px"><a href="groupe.html#qui">Qui sommes-nous</a></p><p style="margin: 0 0 8px"><a href="groupe.html#direction">Le mot de la direction</a></p><p style="margin: 0 0 8px"><a href="groupe.html#histoire">Notre histoire</a></p></div>
+<div><p style="margin: 0 0 14px; color: #FFFFFF; font-weight: 500"><a href="engagements.html">Nos engagements</a></p><p style="margin: 0 0 8px"><a href="engagements.html#demarche">Notre démarche</a></p><p style="margin: 0 0 8px"><a href="engagements.html#valeurs">Nos valeurs</a></p><p style="margin: 0 0 8px"><a href="engagements.html#engagements">Nos engagements</a></p></div>
+<div><p style="margin: 0 0 14px; color: #FFFFFF; font-weight: 500"><a href="equipes.html">Nos équipes</a></p><p style="margin: 0 0 8px"><a href="equipes.html#interlocuteurs">Vos interlocuteurs</a></p><p style="margin: 0 0 8px"><a href="equipes.html#departements">Nos départements</a></p><p style="margin: 0 0 8px"><a href="equipes.html#rejoindre">Nous rejoindre</a></p></div>
 <div><p style="margin: 0 0 14px; color: #FFFFFF; font-weight: 500"><a href="marques.html">Nos marques</a></p><p style="margin: 0 0 8px"><a href="marques.html#bagagerie">Bagagerie</a></p><p style="margin: 0 0 8px"><a href="marques.html#parfumerie">Parfumerie</a></p><p style="margin: 0 0 8px"><a href="marques.html#epcs">EPCS</a></p><p style="margin: 0 0 8px"><a href="marques.html#xwater">X-Water</a></p><p style="margin: 0 0 8px"><a href="marques.html#literie">Literie</a></p><p style="margin: 0 0 8px"><a href="marques.html#textile">Textile</a></p><p style="margin: 0 0 8px"><a href="marques.html#climatisation">Climatisation</a></p><p style="margin: 0 0 8px"><a href="marques.html#licences">Licences</a></p></div>
 <div><p style="margin: 0 0 14px; color: #FFFFFF; font-weight: 500"><a href="actualites.html">Actualités</a></p><p style="margin: 0 0 8px"><a href="actualites.html#articles">Tous les articles</a></p></div>
 <div><p style="margin: 0 0 14px; color: #FFFFFF; font-weight: 500">Contact</p><p style="margin: 0 0 8px">50 rue Raynouard<br>75016 Paris</p><p style="margin: 0 0 8px"><a href="mailto:contact@imlgroup.fr">contact@imlgroup.fr</a></p><p style="margin: 0"><a href="https://www.linkedin.com">LinkedIn</a></p></div>
 </div>
 <div style="max-width: 1280px; margin: 0 auto; padding: 24px 32px 40px; border-top: 1px solid #22324D; display: flex; flex-wrap: wrap; gap: 8px 32px; font-size: 13px; color: #A9B4C6">
-<span>© 2026 IML Group</span><a href="#contact">Mentions légales</a><a href="#contact">Politique de confidentialité</a>
+<span>© 2026 IML Group</span><span>50 rue Raynouard, 75016 Paris</span>
 </div>
 </footer>
 </div>
@@ -246,9 +246,9 @@ renderVals() {
 const V = (n) => 'Visuel ' + n + ', 2560 × 1080';
 const bag = this.zone('bag', [
 { id: 'gyl', href: 'marque-gyl.html', name: 'GYL', bg: '#2B4366', img: 'assets/m-gyl.jpg', visual: V('GYL') },
-{ id: 'murano', href: 'marque-murano.html', name: 'Murano', logo: 'assets/murano-blanc.svg', line: 'Des lignes épurées pour voyager léger', bg: '#2F3E5C', img: 'assets/m-murano.jpg', visual: V('Murano') },
+{ id: 'murano', href: 'marque-murano.html', name: 'Murano', logo: 'assets/murano-blanc.svg', line: 'L’élégance vénitienne, à Paris', bg: '#2F3E5C', img: 'assets/m-murano.jpg', visual: V('Murano') },
 { id: 'italeri', href: 'marque-italeri.html', name: 'Italeri', logo: 'assets/italeri-blanc.svg', line: 'Le style à l\u2019italienne, pour tous les départs', bg: '#383E5B', img: 'assets/m-italeri.jpg', visual: V('Italeri') },
-{ id: 'rafale', href: 'marque-rafale.html', name: 'Rafale', logo: 'assets/rafale-blanc.svg', line: 'Des valises robustes, taillées pour l\u2019aventure', bg: '#26405F', img: 'assets/m-rafale.jpg', visual: V('Rafale') },
+{ id: 'rafale', href: 'marque-rafale.html', name: 'Rafale', logo: 'assets/rafale-blanc.svg', line: 'L\u2019esprit de l\u2019aviation, taillé pour l\u2019aventure', bg: '#26405F', img: 'assets/m-rafale.jpg', visual: V('Rafale') },
 { id: 'travelworld', href: 'marque-travelworld.html', name: 'Travel World', logo: 'assets/travelworld-blanc.svg', line: 'Les essentiels du voyage, pour toute la famille', bg: '#2A3A57', img: 'assets/m-travelworld.jpg', visual: V('Travel World') }
 ], '#1E3150', '');
 const epcs = this.zone('epcs', [
