@@ -6,7 +6,7 @@
 <title>IML Group, accueil</title>
 <link rel="icon" href="assets/logo-iml.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&amp;family=Jost:wght@300;400;500&amp;display=swap" rel="stylesheet">
 <style>
 body{margin:0}
 a{color:inherit;text-decoration:none}
@@ -14,6 +14,14 @@ a:hover{color:#C8A97E}
 a:focus-visible{outline:2px solid #C8A97E;outline-offset:3px}
 html{scroll-snap-type:y proximity}
 @media (prefers-reduced-motion: reduce){*{transition:none !important}html{scroll-snap-type:none}}
+h1,h2,h3,.iml-serif{font-family:'Cormorant Garamond',Georgia,serif;font-weight:400 !important;letter-spacing:0.005em}
+h1{line-height:1.02 !important}
+nav[aria-label="Navigation principale"] a{text-transform:uppercase;font-size:12.5px;letter-spacing:0.16em}
+.iml-card img{transition:transform 900ms ease}.iml-card:hover img{transform:scale(1.04)}
+@keyframes iml-defile{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.iml-defile{animation:iml-defile 50s linear infinite}.iml-defile:hover{animation-play-state:paused}
+@media (max-width: 760px){h1{font-size:46px !important}h2{font-size:34px !important}.iml-tile{padding-top:56px !important;padding-bottom:40px !important}.iml-zt{position:static !important;flex:1 1 100% !important;padding:64px 24px 0 !important}.iml-zcap{display:none !important}.iml-sec{padding-top:72px !important;padding-bottom:72px !important}}
+@media (prefers-reduced-motion: reduce){.iml-defile{animation:none}}
 </style>
 <style>[v-cloak]{display:none}</style>
 </head>
@@ -21,11 +29,11 @@ html{scroll-snap-type:y proximity}
 <div id="app" v-scope v-cloak>
 <div style="font-family: Jost, 'Helvetica Neue', Arial, sans-serif; color: #14243B; background: #FFFFFF; font-weight: 400; font-size: 17px; line-height: 1.6">
 
-<section aria-label="Film du groupe" style="position: relative; height: 780px; background: #0D1828; color: #FFFFFF; display: flex; flex-direction: column; overflow: hidden">
+<section aria-label="Film du groupe" style="position: relative; min-height: 820px; background: #0D1828; color: #FFFFFF; display: flex; flex-direction: column; overflow: hidden">
 <template v-for="h in heroVideos">
 <video :data-hero="h.id" :src="h.src" :poster="h.poster" :autoplay="true" :muted="true" :loop="true" :playsinline="true" preload="auto" aria-hidden="true" @loadeddata="vplay($event)" :style="`position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; opacity: ${h.opacity}; transition: opacity 1500ms ease`"></video>
 </template>
-<div aria-hidden="true" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(13, 24, 40, 0.42)"></div>
+<div aria-hidden="true" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(180deg, rgba(13,24,40,0.55) 0%, rgba(13,24,40,0.25) 40%, rgba(13,24,40,0.8) 100%)"></div>
 <header style="position: relative; z-index: 2">
 <div style="max-width: 1280px; margin: 0 auto; padding: 20px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
 <a href="index.html" aria-label="IML Group, accueil" style="display: flex; align-items: center"><img src="assets/logo-iml-blanc.png" alt="IML Group" style="height: 60px; width: auto; display: block"></a>
@@ -39,24 +47,55 @@ html{scroll-snap-type:y proximity}
 <a href="mailto:contact@imlgroup.fr" style="border: 1px solid #C8A97E; color: #C8A97E; padding: 12px 26px; font-size: 14px; letter-spacing: 0.06em; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center">Contact</a>
 </div>
 </header>
-<div style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; text-align: center; padding: 0 32px 64px; gap: 28px; position: relative; z-index: 1">
-<p style="margin: 0; font-size: 22px; font-weight: 300; letter-spacing: 0.3em">VOYAGER, VIVRE, SE PARFUMER, BIEN DORMIR</p>
-<a href="#qui" style="display: inline-flex; flex-direction: column; align-items: center; gap: 10px; font-size: 15px; letter-spacing: 0.12em; min-height: 44px">
-<span style="border: 1px solid #FFFFFF; padding: 14px 40px">Explorer</span>
-<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 9l6 6 6-6"></path></svg>
-</a>
+<div style="flex: 1; position: relative; z-index: 1; max-width: 1280px; width: 100%; margin: 0 auto; padding: 96px 32px 56px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: flex-end">
+<p style="margin: 0 0 20px; font-size: 13px; letter-spacing: 0.24em; color: #C8A97E">GROUPE FAMILIAL ET INDÉPENDANT, DEPUIS 1976</p>
+<h1 style="margin: 0 0 24px; font-size: 80px; line-height: 1.02; max-width: 15ch">Une famille, quatorze marques</h1>
+<p style="margin: 0 0 40px; font-size: 20px; color: #DDE3EC; max-width: 34em">Bagagerie, petit électroménager, eau, parfumerie, literie et textile : IML Group conçoit et fait grandir des marques qui accompagnent le quotidien de millions de foyers.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 16px">
+<a href="marques.html" style="background: #FFFFFF; color: #14243B; padding: 14px 30px; font-size: 13px; letter-spacing: 0.14em; font-weight: 500; min-height: 48px; box-sizing: border-box; display: inline-flex; align-items: center">DÉCOUVRIR NOS MARQUES</a>
+<a href="groupe.html" style="border: 1px solid #FFFFFF; padding: 14px 30px; font-size: 13px; letter-spacing: 0.14em; min-height: 48px; box-sizing: border-box; display: inline-flex; align-items: center">LE GROUPE</a>
+</div>
+</div>
+<div role="region" aria-label="Nos marques" style="position: relative; z-index: 1; border-top: 1px solid rgba(255,255,255,0.22); background: rgba(13,24,40,0.55); overflow: hidden; padding: 22px 0">
+<div class="iml-defile" style="display: flex; width: max-content"><div style="display: flex; align-items: center; gap: 72px; padding-right: 72px"><a href="marque-lumea.html" style="display: flex; align-items: center; height: 44px; opacity: 0.85"><img src="assets/lumea-blanc.svg" alt="Lumea" style="height: 30px; width: auto; display: block"></a><a href="marque-xwater.html" style="display: flex; align-items: center; height: 44px; opacity: 0.85"><span style="font-size: 20px; letter-spacing: 0.2em; font-weight: 400; white-space: nowrap">X-WATER</span></a><a href="marque-xlumix.html" style="display: flex; align-items: center; height: 44px; opacity: 0.85"><img src="assets/xlumix-blanc.svg" alt="X-Lumix" style="height: 24px; width: auto; display: block"></a><a href="marque-gyl.html" style="display: flex; align-items: center; height: 44px; opacity: 0.85"><img src="assets/gyl-blanc.svg" alt="GYL" style="height: 40px; width: auto; display: block"></a><a href="marque-mdp.html" style="display: flex; align-items: center; height: 44px; opacity: 0.85"><img src="assets/mdp-blanc.svg" alt="Maison des Parfumeurs" style="height: 30px; width: auto; display: block"></a><a href="marque-murano.html" style="display: flex; align-items: center; height: 44px; opacity: 0.85"><img src="assets/murano-blanc.svg" alt="Murano" style="height: 22px; width: auto; display: block"></a><a href="marque-italeri.html" style="display: flex; align-items: center; height: 44px; opacity: 0.85"><img src="assets/italeri-blanc.svg" alt="Italeri" style="height: 22px; width: auto; display: block"></a><a href="marque-rafale.html" style="display: flex; align-items: center; height: 44px; opacity: 0.85"><img src="assets/rafale-blanc.svg" alt="Rafale" style="height: 22px; width: auto; display: block"></a><a href="marque-travelworld.html" style="display: flex; align-items: center; height: 44px; opacity: 0.85"><img src="assets/travelworld-blanc.svg" alt="Travel World" style="height: 26px; width: auto; display: block"></a><a href="licence-pierrecardin.html" style="display: flex; align-items: center; height: 44px; opacity: 0.85"><img src="assets/pierrecardin-blanc.png" alt="Pierre Cardin" style="height: 34px; width: auto; display: block"></a><a href="licence-nafnaf.html" style="display: flex; align-items: center; height: 44px; opacity: 0.85"><img src="assets/nafnaf-blanc.png" alt="Naf Naf" style="height: 22px; width: auto; display: block"></a><a href="licence-hellokitty.html" style="display: flex; align-items: center; height: 44px; opacity: 0.85"><img src="assets/hellokitty-t.png" alt="Hello Kitty" style="height: 34px; width: auto; display: block"></a><a href="licence-maxims.html" style="display: flex; align-items: center; height: 44px; opacity: 0.85"><img src="assets/maxims-blanc.png" alt="Maxim’s" style="height: 36px; width: auto; display: block"></a><a href="licence-morphea.html" style="display: flex; align-items: center; height: 44px; opacity: 0.85"><img src="assets/morphea-blanc.png" alt="Morphea" style="height: 26px; width: auto; display: block"></a></div><div aria-hidden="true" style="display: flex; align-items: center; gap: 72px; padding-right: 72px"><a href="marque-lumea.html" tabindex="-1" style="display: flex; align-items: center; height: 44px; opacity: 0.85"><img src="assets/lumea-blanc.svg" alt="" style="height: 30px; width: auto; display: block"></a><a href="marque-xwater.html" tabindex="-1" style="display: flex; align-items: center; height: 44px; opacity: 0.85"><span style="font-size: 20px; letter-spacing: 0.2em; font-weight: 400; white-space: nowrap">X-WATER</span></a><a href="marque-xlumix.html" tabindex="-1" style="display: flex; align-items: center; height: 44px; opacity: 0.85"><img src="assets/xlumix-blanc.svg" alt="" style="height: 24px; width: auto; display: block"></a><a href="marque-gyl.html" tabindex="-1" style="display: flex; align-items: center; height: 44px; opacity: 0.85"><img src="assets/gyl-blanc.svg" alt="" style="height: 40px; width: auto; display: block"></a><a href="marque-mdp.html" tabindex="-1" style="display: flex; align-items: center; height: 44px; opacity: 0.85"><img src="assets/mdp-blanc.svg" alt="" style="height: 30px; width: auto; display: block"></a><a href="marque-murano.html" tabindex="-1" style="display: flex; align-items: center; height: 44px; opacity: 0.85"><img src="assets/murano-blanc.svg" alt="" style="height: 22px; width: auto; display: block"></a><a href="marque-italeri.html" tabindex="-1" style="display: flex; align-items: center; height: 44px; opacity: 0.85"><img src="assets/italeri-blanc.svg" alt="" style="height: 22px; width: auto; display: block"></a><a href="marque-rafale.html" tabindex="-1" style="display: flex; align-items: center; height: 44px; opacity: 0.85"><img src="assets/rafale-blanc.svg" alt="" style="height: 22px; width: auto; display: block"></a><a href="marque-travelworld.html" tabindex="-1" style="display: flex; align-items: center; height: 44px; opacity: 0.85"><img src="assets/travelworld-blanc.svg" alt="" style="height: 26px; width: auto; display: block"></a><a href="licence-pierrecardin.html" tabindex="-1" style="display: flex; align-items: center; height: 44px; opacity: 0.85"><img src="assets/pierrecardin-blanc.png" alt="" style="height: 34px; width: auto; display: block"></a><a href="licence-nafnaf.html" tabindex="-1" style="display: flex; align-items: center; height: 44px; opacity: 0.85"><img src="assets/nafnaf-blanc.png" alt="" style="height: 22px; width: auto; display: block"></a><a href="licence-hellokitty.html" tabindex="-1" style="display: flex; align-items: center; height: 44px; opacity: 0.85"><img src="assets/hellokitty-t.png" alt="" style="height: 34px; width: auto; display: block"></a><a href="licence-maxims.html" tabindex="-1" style="display: flex; align-items: center; height: 44px; opacity: 0.85"><img src="assets/maxims-blanc.png" alt="" style="height: 36px; width: auto; display: block"></a><a href="licence-morphea.html" tabindex="-1" style="display: flex; align-items: center; height: 44px; opacity: 0.85"><img src="assets/morphea-blanc.png" alt="" style="height: 26px; width: auto; display: block"></a></div></div>
 </div>
 </section>
 
 <section id="qui">
-<div style="max-width: 1280px; margin: 0 auto; padding: 112px 32px; display: flex; flex-wrap: wrap; gap: 72px; align-items: center">
+<div class="iml-sec" style="max-width: 1280px; margin: 0 auto; padding: 96px 32px; display: flex; flex-wrap: wrap; gap: 72px; align-items: center">
 <div style="flex: 1 1 420px; min-width: 0">
-<h1 style="margin: 0 0 28px; font-weight: 300; font-size: 48px; line-height: 1.12">Trois générations, une même exigence</h1>
+<h2 style="margin: 0 0 28px; font-weight: 300; font-size: 52px; line-height: 1.08">Trois générations, une même exigence</h2>
 <p style="margin: 0 0 20px; color: #3E4A60; max-width: 36em">Tout commence en 1976 avec une valise. La famille Taieb fonde GYL sur une conviction simple : un objet bien conçu est un objet que l’on garde. De la bagagerie sont nées d’autres Maisons, puis de nouveaux univers : le petit électroménager et l’eau, la parfumerie, la literie, le textile, et bientôt la climatisation.</p>
 <p style="margin: 0 0 36px; color: #3E4A60; max-width: 36em">De grandes maisons nous confient aussi leurs licences. Depuis notre siège parisien, nous faisons grandir chacune de nos marques avec la même rigueur, de la conception au service après-vente.</p>
 <a href="groupe.html" style="background: #14243B; color: #FFFFFF; padding: 14px 28px; font-size: 15px; font-weight: 500; letter-spacing: 0.04em; min-height: 48px; box-sizing: border-box; display: inline-flex; align-items: center">Qui sommes-nous</a>
 </div>
 <figure style="flex: 1 1 420px; max-width: 540px; margin: 0"><img src="assets/archive-gyl-1976.jpg" alt="Archive GYL : des hommes chargent des valises à l’arrière d’une camionnette, années 1970" style="display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: cover"><figcaption style="margin-top: 12px; font-size: 14px; color: #56627A">Les débuts de GYL, archives de la famille Taieb.</figcaption></figure>
+</div>
+</section>
+
+<section id="maisons-phares" aria-label="Lumea, X-Water et X-Lumix" style="background: #0D1828; color: #FFFFFF">
+<div class="iml-sec" style="max-width: 1280px; margin: 0 auto; padding: 104px 32px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px 72px; margin-bottom: 56px">
+<div style="flex: 1 1 480px; min-width: 0"><p style="margin: 0 0 16px; font-size: 13px; letter-spacing: 0.24em; color: #C8A97E">PETIT ÉLECTROMÉNAGER ET EAU</p><h2 style="margin: 0; font-size: 52px; line-height: 1.08">Lumea, X-Water, X-Lumix</h2></div>
+<p style="flex: 1 1 360px; margin: 0; font-size: 19px; color: #C3CCDA; max-width: 28em">Trois marques nées pour simplifier le quotidien : la cuisine, l’eau, la maison. Conçues à Paris, pensées pour être réparées.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px">
+<a href="marque-lumea.html" class="iml-card" style="position: relative; display: block; aspect-ratio: 3 / 4; overflow: hidden; background: #14243B">
+<img src="assets/banniere-lumea.jpg" alt="" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover">
+<span aria-hidden="true" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(180deg, rgba(13,24,40,0) 35%, rgba(13,24,40,0.85) 100%)"></span>
+<span style="position: absolute; left: 32px; right: 32px; bottom: 32px; display: flex; flex-direction: column; align-items: flex-start; gap: 14px"><img src="assets/lumea-blanc.svg" alt="Lumea" style="height: 52px; width: auto; display: block"><span style="font-size: 16px; color: #DDE3EC">Le design au service de la cuisine de tous les jours</span><span style="font-size: 12px; letter-spacing: 0.16em; border-bottom: 1px solid #FFFFFF; padding-bottom: 4px">DÉCOUVRIR</span></span>
+</a>
+<a href="marque-xwater.html" class="iml-card" style="position: relative; display: block; aspect-ratio: 3 / 4; overflow: hidden; background: #14243B">
+<img src="assets/m-xwater.jpg" alt="" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; object-position: 92% center">
+<span aria-hidden="true" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(180deg, rgba(13,24,40,0) 35%, rgba(13,24,40,0.85) 100%)"></span>
+<span style="position: absolute; left: 32px; right: 32px; bottom: 32px; display: flex; flex-direction: column; align-items: flex-start; gap: 14px"><span style="font-size: 34px; letter-spacing: 0.2em; line-height: 1">X-WATER</span><span style="font-size: 16px; color: #DDE3EC">Une eau fraîche et filtrée, à la maison comme au bureau</span><span style="font-size: 12px; letter-spacing: 0.16em; border-bottom: 1px solid #FFFFFF; padding-bottom: 4px">DÉCOUVRIR</span></span>
+</a>
+<a href="marque-xlumix.html" class="iml-card" style="position: relative; display: block; aspect-ratio: 3 / 4; overflow: hidden; background: #14243B">
+<img src="assets/banniere-xlumix.jpg" alt="" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover">
+<span aria-hidden="true" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(180deg, rgba(13,24,40,0) 35%, rgba(13,24,40,0.85) 100%)"></span>
+<span style="position: absolute; left: 32px; right: 32px; bottom: 32px; display: flex; flex-direction: column; align-items: flex-start; gap: 14px"><img src="assets/xlumix-blanc.svg" alt="X-Lumix" style="height: 40px; width: auto; display: block"><span style="font-size: 16px; color: #DDE3EC">Des appareils simples et efficaces pour toute la maison</span><span style="font-size: 12px; letter-spacing: 0.16em; border-bottom: 1px solid #FFFFFF; padding-bottom: 4px">DÉCOUVRIR</span></span>
+</a>
+</div>
 </div>
 </section>
 
@@ -67,7 +106,7 @@ html{scroll-snap-type:y proximity}
 <div aria-hidden="true" :style="`position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(13, 24, 40, 0.38); opacity: ${veil}; transition: opacity 600ms ease`"></div>
 <div style="position: relative; z-index: 2; max-width: 1280px; margin: 0 auto; padding: 0 32px; display: flex; flex-wrap: wrap; min-height: 760px">
 <template v-for="item in univers">
-<a :href="item.href" @mouseenter="item.enter($event)" @focus="item.enter($event)" :style="`flex: 1 1 180px; display: flex; flex-direction: column; justify-content: flex-end; padding: 96px 20px 64px 0; box-sizing: border-box; opacity: ${item.opacity}; transition: opacity 300ms ease`">
+<a class="iml-tile" :href="item.href" @mouseenter="item.enter($event)" @focus="item.enter($event)" :style="`flex: 1 1 180px; display: flex; flex-direction: column; justify-content: flex-end; padding: 96px 20px 64px 0; box-sizing: border-box; opacity: ${item.opacity}; transition: opacity 300ms ease`">
 <span style="font-size: 28px; font-weight: 300; line-height: 1.15; margin-bottom: 12px">{{ item.name }}</span>
 <span style="font-size: 12px; letter-spacing: 0.1em; line-height: 1.6; color: #DDE3EC; margin-bottom: 24px; min-height: 3.2em">{{ item.brands }}</span>
 <span style="font-size: 15px; font-weight: 500; border-bottom: 1px solid #FFFFFF; align-self: flex-start; padding-bottom: 4px">Découvrir</span>
@@ -77,7 +116,7 @@ html{scroll-snap-type:y proximity}
 </section>
 
 <section>
-<div style="max-width: 1280px; margin: 0 auto; padding: 112px 32px">
+<div class="iml-sec" style="max-width: 1280px; margin: 0 auto; padding: 96px 32px">
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px; margin-bottom: 48px">
 <h2 style="margin: 0; font-weight: 300; font-size: 40px; line-height: 1.15">Actualités</h2>
 <a href="actualites.html" style="display: inline-flex; align-items: center; min-height: 44px; border-bottom: 1px solid #14243B; font-weight: 500">Toutes les actualités</a>
@@ -91,7 +130,7 @@ html{scroll-snap-type:y proximity}
 </section>
 
 <section id="partenaires" style="background: #EDF0F4">
-<div style="max-width: 1280px; margin: 0 auto; padding: 120px 32px; display: flex; flex-wrap: wrap; gap: 40px 72px; align-items: flex-end; justify-content: space-between">
+<div class="iml-sec" style="max-width: 1280px; margin: 0 auto; padding: 96px 32px; display: flex; flex-wrap: wrap; gap: 40px 72px; align-items: flex-end; justify-content: space-between">
 <div style="flex: 1 1 520px; min-width: 0"><h2 style="margin: 0 0 20px; font-weight: 300; font-size: 40px">Distributeurs et concédants</h2><p style="margin: 0; font-size: 20px; color: #3E4A60; max-width: 32em">Enseignes à la recherche d’une marque exclusive, maisons souhaitant confier une licence en bagagerie, maroquinerie, textile, literie ou parfumerie : construisons ensemble votre prochaine collection.</p></div>
 <a href="mailto:contact@imlgroup.fr" style="background: #14243B; color: #FFFFFF; padding: 14px 28px; font-size: 15px; font-weight: 500; min-height: 48px; box-sizing: border-box; display: inline-flex; align-items: center">Nous contacter</a>
 </div>
@@ -103,7 +142,7 @@ html{scroll-snap-type:y proximity}
 <div><p style="margin: 0 0 14px; color: #FFFFFF; font-weight: 500"><a href="groupe.html">Le Groupe</a></p><p style="margin: 0 0 8px"><a href="groupe.html#qui">Qui sommes-nous</a></p><p style="margin: 0 0 8px"><a href="groupe.html#direction">Le mot de la direction</a></p><p style="margin: 0 0 8px"><a href="groupe.html#histoire">Notre histoire</a></p></div>
 <div><p style="margin: 0 0 14px; color: #FFFFFF; font-weight: 500"><a href="engagements.html">Nos engagements</a></p><p style="margin: 0 0 8px"><a href="engagements.html#demarche">Notre démarche</a></p><p style="margin: 0 0 8px"><a href="engagements.html#valeurs">Nos valeurs</a></p><p style="margin: 0 0 8px"><a href="engagements.html#engagements">Nos engagements</a></p></div>
 <div><p style="margin: 0 0 14px; color: #FFFFFF; font-weight: 500"><a href="equipes.html">Nos équipes</a></p><p style="margin: 0 0 8px"><a href="equipes.html#interlocuteurs">Vos interlocuteurs</a></p><p style="margin: 0 0 8px"><a href="equipes.html#departements">Nos départements</a></p><p style="margin: 0 0 8px"><a href="equipes.html#rejoindre">Nous rejoindre</a></p></div>
-<div><p style="margin: 0 0 14px; color: #FFFFFF; font-weight: 500"><a href="marques.html">Nos marques</a></p><p style="margin: 0 0 8px"><a href="marques.html#bagagerie">Bagagerie</a></p><p style="margin: 0 0 8px"><a href="marques.html#parfumerie">Parfumerie</a></p><p style="margin: 0 0 8px"><a href="marques.html#epcs">EPCS</a></p><p style="margin: 0 0 8px"><a href="marques.html#xwater">X-Water</a></p><p style="margin: 0 0 8px"><a href="marques.html#literie">Literie</a></p><p style="margin: 0 0 8px"><a href="marques.html#textile">Textile</a></p><p style="margin: 0 0 8px"><a href="marques.html#climatisation">Climatisation</a></p><p style="margin: 0 0 8px"><a href="marques.html#licences">Licences</a></p></div>
+<div><p style="margin: 0 0 14px; color: #FFFFFF; font-weight: 500"><a href="marques.html">Nos marques</a></p><p style="margin: 0 0 8px"><a href="toutes-nos-marques.html">De A à Z</a></p><p style="margin: 0 0 8px"><a href="marques.html#bagagerie">Bagagerie</a></p><p style="margin: 0 0 8px"><a href="marques.html#epcs">EPCS</a></p><p style="margin: 0 0 8px"><a href="marques.html#xwater">X-Water</a></p><p style="margin: 0 0 8px"><a href="marques.html#parfumerie">Parfumerie</a></p><p style="margin: 0 0 8px"><a href="marques.html#literie">Literie</a></p><p style="margin: 0 0 8px"><a href="marques.html#textile">Textile</a></p><p style="margin: 0 0 8px"><a href="marques.html#climatisation">Climatisation</a></p><p style="margin: 0 0 8px"><a href="marques.html#licences">Licences</a></p></div>
 <div><p style="margin: 0 0 14px; color: #FFFFFF; font-weight: 500"><a href="actualites.html">Actualités</a></p><p style="margin: 0 0 8px"><a href="actualites.html#articles">Tous les articles</a></p></div>
 <div><p style="margin: 0 0 14px; color: #FFFFFF; font-weight: 500">Contact</p><p style="margin: 0 0 8px">50 rue Raynouard<br>75016 Paris</p><p style="margin: 0 0 8px"><a href="mailto:contact@imlgroup.fr">contact@imlgroup.fr</a></p><p style="margin: 0"><a href="https://www.linkedin.com">LinkedIn</a></p></div>
 </div>
@@ -119,10 +158,10 @@ html{scroll-snap-type:y proximity}
 class DCLogic { constructor() { this.state = {}; } setState(p) { Object.assign(this.state, p); } }
 class Component extends DCLogic {
 componentDidMount() {
-this.ids = ['bagagerie', 'parfumerie', 'epcs', 'literie', 'textile', 'climatisation'];
+this.ids = ['bagagerie', 'epcs', 'parfumerie', 'literie', 'textile', 'climatisation'];
 const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 this.seek('bagagerie');
-this.heroIds = ['bagagerie', 'parfumerie', 'epcs', 'literie', 'textile'];
+this.heroIds = ['bagagerie', 'epcs', 'parfumerie', 'literie', 'textile'];
 this.heroSeek('bagagerie');
 if (!reduce) {
 this.heroTimer = setInterval(() => {
@@ -167,9 +206,9 @@ if (p && p.catch) p.catch(() => {});
 renderVals() {
 const list = [
 { id: 'bagagerie', name: 'Bagagerie', brands: 'GYL, MURANO, ITALERI, RAFALE, TRAVEL WORLD', href: 'marques.html#bagagerie', src: 'assets/univers-bagagerie.mp4', poster: 'assets/univers-bagagerie.jpg' , bg: '#1E3150' },
-{ id: 'parfumerie', name: 'Parfumerie', brands: 'MAISON DES PARFUMEURS', href: 'marques.html#parfumerie', src: 'assets/univers-parfumerie.mp4', poster: 'assets/univers-parfumerie.jpg' , bg: '#3A2A40' },
 { id: 'epcs', name: 'EPCS', brands: 'LUMEA, X-WATER, X-LUMIX', href: 'marques.html#epcs', src: 'assets/univers-epcs.mp4', poster: 'assets/univers-epcs.jpg' , bg: '#183C45' },
-{ id: 'literie', name: 'Literie', brands: 'LUMEA, MORPHEA, MAXIM\u2019S', href: 'marques.html#literie', bg: '#22283F', src: 'assets/univers-literie.mp4', poster: 'assets/univers-literie.jpg' },
+{ id: 'parfumerie', name: 'Parfumerie', brands: 'MAISON DES PARFUMEURS', href: 'marques.html#parfumerie', src: 'assets/univers-parfumerie.mp4', poster: 'assets/univers-parfumerie.jpg' , bg: '#3A2A40' },
+{ id: 'literie', name: 'Literie', brands: 'MAXIM\u2019S, LUMEA, MORPHEA', href: 'marques.html#literie', bg: '#22283F', src: 'assets/univers-literie.mp4', poster: 'assets/univers-literie.jpg' },
 { id: 'textile', name: 'Textile', brands: 'PIERRE CARDIN, NAF NAF', href: 'marques.html#textile', bg: '#2F3048', src: 'assets/univers-textile.mp4', poster: 'assets/univers-textile.jpg' },
 { id: 'climatisation', name: 'Climatisation', brands: 'BIENTÔT', href: 'marques.html#climatisation', bg: '#1D3A4F' }
 ];

@@ -6,7 +6,7 @@
 <title>IML Group, nos marques</title>
 <link rel="icon" href="assets/logo-iml.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&amp;family=Newsreader:ital,opsz,wght@1,6..72,300;1,6..72,400&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&amp;family=Jost:wght@300;400;500&amp;family=Newsreader:ital,opsz,wght@1,6..72,300;1,6..72,400&amp;display=swap" rel="stylesheet">
 <style>
 body{margin:0}
 a{color:inherit;text-decoration:none}
@@ -14,6 +14,14 @@ a:hover{color:#C8A97E}
 a:focus-visible{outline:2px solid #C8A97E;outline-offset:3px}
 html{scroll-snap-type:y proximity}
 @media (prefers-reduced-motion: reduce){*{transition:none !important}html{scroll-snap-type:none}}
+h1,h2,h3,.iml-serif{font-family:'Cormorant Garamond',Georgia,serif;font-weight:400 !important;letter-spacing:0.005em}
+h1{line-height:1.02 !important}
+nav[aria-label="Navigation principale"] a{text-transform:uppercase;font-size:12.5px;letter-spacing:0.16em}
+.iml-card img{transition:transform 900ms ease}.iml-card:hover img{transform:scale(1.04)}
+@keyframes iml-defile{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.iml-defile{animation:iml-defile 50s linear infinite}.iml-defile:hover{animation-play-state:paused}
+@media (max-width: 760px){h1{font-size:46px !important}h2{font-size:34px !important}.iml-tile{padding-top:56px !important;padding-bottom:40px !important}.iml-zt{position:static !important;flex:1 1 100% !important;padding:64px 24px 0 !important}.iml-zcap{display:none !important}.iml-sec{padding-top:72px !important;padding-bottom:72px !important}}
+@media (prefers-reduced-motion: reduce){.iml-defile{animation:none}}
 </style>
 <style>[v-cloak]{display:none}</style>
 </head>
@@ -46,12 +54,20 @@ html{scroll-snap-type:y proximity}
 </div>
 </section>
 
+<nav aria-label="Parcourir nos marques" style="background: #FFFFFF; border-bottom: 1px solid #DCE2EA; position: sticky; top: 0; z-index: 5">
+<div style="max-width: 1280px; margin: 0 auto; padding: 0 32px; display: flex; flex-wrap: wrap; gap: 8px 40px; font-size: 13px; letter-spacing: 0.16em">
+<span style="padding: 22px 0 20px; color: #56627A">PARCOURIR</span>
+<a href="marques.html" aria-current="page" style="padding: 22px 0 18px; border-bottom: 2px solid #14243B; font-weight: 500">PAR UNIVERS</a>
+<a href="toutes-nos-marques.html" style="padding: 22px 0 18px; border-bottom: 2px solid transparent; color: #56627A">PAR MARQUE, DE A À Z</a>
+</div>
+</nav>
+
 <section id="bagagerie" aria-label="Bagagerie" @mouseleave="bag.reset($event)" :style="`position: relative; overflow: hidden; min-height: min(100vh, 960px); color: #FFFFFF; scroll-snap-align: start; display: flex; flex-wrap: wrap; transition: background-color 450ms ease; background: ${bag.bg}`">
 <template v-for="im in bag.layers"><img :src="im.src" alt="" aria-hidden="true" :style="`position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; opacity: ${im.opacity}; transition: opacity 600ms ease`"></template>
 <div aria-hidden="true" :style="`position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(13, 24, 40, 0.6); opacity: ${bag.veil}; transition: opacity 600ms ease`"></div>
-<div style="position: absolute; top: 72px; left: 0; padding-left: max(32px, calc((100vw - 1280px) / 2)); pointer-events: none; z-index: 2"><h2 style="margin: 0 0 12px; font-weight: 300; font-size: 44px; line-height: 1.05">Bagagerie</h2><p style="margin: 0; font-size: 17px; color: #DDE3EC; max-width: 22em">Notre métier d’origine, depuis 1976.</p></div>
-<p style="position: absolute; top: 80px; right: 0; padding-right: max(32px, calc((100vw - 1280px) / 2)); margin: 0; font-size: 13px; color: #C3CCDA; max-width: 22em; text-align: right; pointer-events: none; z-index: 2">{{ bag.visual }}</p>
-<a href="marque-gyl.html" @mouseenter="bag.gyl.enter($event)" @focus="bag.gyl.enter($event)" :style="`position: relative; z-index: 1; flex: 1 1 420px; display: flex; flex-direction: column; justify-content: flex-end; padding-top: 240px; padding-bottom: 88px; padding-left: max(32px, calc((100vw - 1280px) / 2)); box-sizing: border-box; opacity: ${bag.gyl.opacity}; transition: opacity 300ms ease`">
+<div class="iml-zt" style="position: absolute; top: 72px; left: 0; padding-left: max(32px, calc((100vw - 1280px) / 2)); pointer-events: none; z-index: 2"><h2 style="margin: 0 0 12px; font-weight: 300; font-size: 44px; line-height: 1.05">Bagagerie</h2><p style="margin: 0; font-size: 17px; color: #DDE3EC; max-width: 22em">Notre métier d’origine, depuis 1976.</p></div>
+<p class="iml-zcap" style="position: absolute; top: 80px; right: 0; padding-right: max(32px, calc((100vw - 1280px) / 2)); margin: 0; font-size: 13px; color: #C3CCDA; max-width: 22em; text-align: right; pointer-events: none; z-index: 2">{{ bag.visual }}</p>
+<a class="iml-tile" href="marque-gyl.html" @mouseenter="bag.gyl.enter($event)" @focus="bag.gyl.enter($event)" :style="`position: relative; z-index: 1; flex: 1 1 420px; display: flex; flex-direction: column; justify-content: flex-end; padding-top: 240px; padding-bottom: 88px; padding-left: max(32px, calc((100vw - 1280px) / 2)); box-sizing: border-box; opacity: ${bag.gyl.opacity}; transition: opacity 300ms ease`">
 <img src="assets/gyl-blanc.svg" alt="GYL" style="height: 180px; width: auto; align-self: flex-start">
 <span style="margin-top: 20px; font-size: 18px; color: #DDE3EC">Valises garanties à vie</span>
 </a>
@@ -63,6 +79,38 @@ html{scroll-snap-type:y proximity}
 </a>
 </template>
 </div>
+</section>
+
+<section id="epcs" aria-label="EPCS" @mouseleave="epcs.reset($event)" :style="`position: relative; overflow: hidden; min-height: min(100vh, 960px); color: #FFFFFF; scroll-snap-align: start; display: flex; flex-wrap: wrap; transition: background-color 450ms ease; background: ${epcs.bg}`">
+<template v-for="im in epcs.layers"><img :src="im.src" alt="" aria-hidden="true" :style="`position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; opacity: ${im.opacity}; transition: opacity 600ms ease`"></template>
+<div aria-hidden="true" :style="`position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(13, 24, 40, 0.6); opacity: ${epcs.veil}; transition: opacity 600ms ease`"></div>
+<div class="iml-zt" style="position: absolute; top: 72px; left: 0; padding-left: max(32px, calc((100vw - 1280px) / 2)); pointer-events: none; z-index: 2"><h2 style="margin: 0 0 12px; font-weight: 300; font-size: 44px; line-height: 1.05">EPCS</h2><p style="margin: 0; font-size: 17px; color: #DDE3EC; max-width: 22em">Le petit électroménager, pensé pour simplifier le quotidien.</p></div>
+<p class="iml-zcap" style="position: absolute; top: 80px; right: 0; padding-right: max(32px, calc((100vw - 1280px) / 2)); margin: 0; font-size: 13px; color: #C3CCDA; max-width: 22em; text-align: right; pointer-events: none; z-index: 2">{{ epcs.visual }}</p>
+<div style="position: relative; z-index: 1; flex: 1 1 100%; display: flex; flex-wrap: wrap; padding-left: max(32px, calc((100vw - 1280px) / 2)); padding-right: max(32px, calc((100vw - 1280px) / 2)); box-sizing: border-box">
+<template v-for="b in epcs.items">
+<a class="iml-tile" :href="b.href" @mouseenter="b.enter($event)" @focus="b.enter($event)" :style="`flex: 1 1 300px; display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; padding: 280px 32px 88px 0; box-sizing: border-box; opacity: ${b.opacity}; transition: opacity 300ms ease`">
+<template v-if="b.logo"><img :src="b.logo" :alt="b.name" :style="`height: ${b.h}; width: auto; max-width: 100%`"></template>
+<template v-if="b.nologo"><span style="font-size: 40px; font-weight: 300; letter-spacing: 0.16em; line-height: 1.1">{{ b.name }}</span></template>
+<span style="margin-top: 8px; font-size: 13px; color: #C3CCDA; letter-spacing: 0.06em">{{ b.tag }}</span>
+<span style="margin-top: 10px; font-size: 17px; color: #DDE3EC; max-width: 20em">{{ b.line }}</span>
+</a>
+</template>
+</div>
+</section>
+
+<section id="xwater" aria-label="X-Water" style="position: relative; overflow: hidden; min-height: min(100vh, 960px); color: #FFFFFF; scroll-snap-align: start; display: flex; flex-wrap: wrap; transition: background-color 450ms ease; background: #0B1A33">
+<img src="assets/m-xwater.jpg" alt="" aria-hidden="true" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; object-position: center">
+<div aria-hidden="true" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(8, 16, 34, 0.35)"></div>
+<div style="position: relative; z-index: 1; flex: 1 1 420px; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding: 120px 48px 120px 0; padding-left: max(32px, calc((100vw - 1280px) / 2)); box-sizing: border-box">
+<p style="margin: 0 0 32px; font-size: 18px; color: #DDE3EC">EPCS, l’eau</p>
+<h2 style="margin: 0; font-size: 64px; font-weight: 300; letter-spacing: 0.14em; line-height: 1">X-WATER</h2>
+<p style="margin: 32px 0 40px; font-size: 20px; color: #DDE3EC; max-width: 22em">Une eau fraîche et filtrée, à la maison comme au bureau.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 16px">
+<a href="marque-xwater.html" style="background: #FFFFFF; color: #14243B; padding: 14px 28px; font-size: 15px; font-weight: 500; min-height: 48px; box-sizing: border-box; display: inline-flex; align-items: center">Découvrir la marque</a>
+<a href="https://xwater.fr/" style="border: 1px solid #FFFFFF; padding: 14px 28px; font-size: 15px; min-height: 48px; box-sizing: border-box; display: inline-flex; align-items: center">Visiter le site</a>
+</div>
+</div>
+<div style="flex: 1 1 420px"></div>
 </section>
 
 <section id="parfumerie" aria-label="Parfumerie" style="position: relative; overflow: hidden; min-height: min(100vh, 960px); color: #FFFFFF; scroll-snap-align: start; display: flex; flex-wrap: wrap; transition: background-color 450ms ease; background: #3A2A40">
@@ -80,45 +128,14 @@ html{scroll-snap-type:y proximity}
 <div style="flex: 1 1 420px"></div>
 </section>
 
-<section id="epcs" aria-label="EPCS" @mouseleave="epcs.reset($event)" :style="`position: relative; overflow: hidden; min-height: min(100vh, 960px); color: #FFFFFF; scroll-snap-align: start; display: flex; flex-wrap: wrap; transition: background-color 450ms ease; background: ${epcs.bg}`">
-<template v-for="im in epcs.layers"><img :src="im.src" alt="" aria-hidden="true" :style="`position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; opacity: ${im.opacity}; transition: opacity 600ms ease`"></template>
-<div aria-hidden="true" :style="`position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(13, 24, 40, 0.6); opacity: ${epcs.veil}; transition: opacity 600ms ease`"></div>
-<div style="position: absolute; top: 72px; left: 0; padding-left: max(32px, calc((100vw - 1280px) / 2)); pointer-events: none; z-index: 2"><h2 style="margin: 0 0 12px; font-weight: 300; font-size: 44px; line-height: 1.05">EPCS</h2><p style="margin: 0; font-size: 17px; color: #DDE3EC; max-width: 22em">Le petit électroménager, pensé pour simplifier le quotidien.</p></div>
-<p style="position: absolute; top: 80px; right: 0; padding-right: max(32px, calc((100vw - 1280px) / 2)); margin: 0; font-size: 13px; color: #C3CCDA; max-width: 22em; text-align: right; pointer-events: none; z-index: 2">{{ epcs.visual }}</p>
-<div style="position: relative; z-index: 1; flex: 1 1 100%; display: flex; flex-wrap: wrap; padding-left: max(32px, calc((100vw - 1280px) / 2)); padding-right: max(32px, calc((100vw - 1280px) / 2)); box-sizing: border-box">
-<template v-for="b in epcs.items">
-<a :href="b.href" @mouseenter="b.enter($event)" @focus="b.enter($event)" :style="`flex: 1 1 300px; display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; padding: 280px 32px 88px 0; box-sizing: border-box; opacity: ${b.opacity}; transition: opacity 300ms ease`">
-<template v-if="b.logo"><img :src="b.logo" :alt="b.name" :style="`height: ${b.h}; width: auto; max-width: 100%`"></template>
-<template v-if="b.nologo"><span style="font-size: 40px; font-weight: 300; letter-spacing: 0.16em; line-height: 1.1">{{ b.name }}</span></template>
-<span style="margin-top: 8px; font-size: 13px; color: #C3CCDA; letter-spacing: 0.06em">{{ b.tag }}</span>
-<span style="margin-top: 10px; font-size: 17px; color: #DDE3EC; max-width: 20em">{{ b.line }}</span>
-</a>
-</template>
-</div>
-</section>
-<section id="xwater" aria-label="X-Water" style="position: relative; overflow: hidden; min-height: min(100vh, 960px); color: #FFFFFF; scroll-snap-align: start; display: flex; flex-wrap: wrap; transition: background-color 450ms ease; background: #0B1A33">
-<img src="assets/m-xwater.jpg" alt="" aria-hidden="true" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; object-position: center">
-<div aria-hidden="true" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(8, 16, 34, 0.35)"></div>
-<div style="position: relative; z-index: 1; flex: 1 1 420px; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding: 120px 48px 120px 0; padding-left: max(32px, calc((100vw - 1280px) / 2)); box-sizing: border-box">
-<p style="margin: 0 0 32px; font-size: 18px; color: #DDE3EC">EPCS, l’eau</p>
-<h2 style="margin: 0; font-size: 64px; font-weight: 300; letter-spacing: 0.14em; line-height: 1">X-WATER</h2>
-<p style="margin: 32px 0 40px; font-size: 20px; color: #DDE3EC; max-width: 22em">Une eau fraîche et filtrée, à la maison comme au bureau.</p>
-<div style="display: flex; flex-wrap: wrap; gap: 16px">
-<a href="marque-xwater.html" style="background: #FFFFFF; color: #14243B; padding: 14px 28px; font-size: 15px; font-weight: 500; min-height: 48px; box-sizing: border-box; display: inline-flex; align-items: center">Découvrir la marque</a>
-<a href="https://xwater.fr/" style="border: 1px solid #FFFFFF; padding: 14px 28px; font-size: 15px; min-height: 48px; box-sizing: border-box; display: inline-flex; align-items: center">Visiter le site</a>
-</div>
-</div>
-<div style="flex: 1 1 420px"></div>
-</section>
-
 <section id="literie" aria-label="Literie" @mouseleave="lit.reset($event)" :style="`position: relative; overflow: hidden; min-height: min(100vh, 960px); color: #FFFFFF; scroll-snap-align: start; display: flex; flex-wrap: wrap; transition: background-color 450ms ease; background: ${lit.bg}`">
 <template v-for="im in lit.layers"><img :src="im.src" alt="" aria-hidden="true" :style="`position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; opacity: ${im.opacity}; transition: opacity 600ms ease`"></template>
 <div aria-hidden="true" :style="`position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(13, 24, 40, 0.6); opacity: ${lit.veil}; transition: opacity 600ms ease`"></div>
-<div style="position: absolute; top: 72px; left: 0; padding-left: max(32px, calc((100vw - 1280px) / 2)); pointer-events: none; z-index: 2"><h2 style="margin: 0 0 12px; font-weight: 300; font-size: 44px; line-height: 1.05">Literie</h2><p style="margin: 0; font-size: 17px; color: #DDE3EC; max-width: 22em">Bien dormir, chaque nuit.</p></div>
-<p style="position: absolute; top: 80px; right: 0; padding-right: max(32px, calc((100vw - 1280px) / 2)); margin: 0; font-size: 13px; color: #C3CCDA; max-width: 22em; text-align: right; pointer-events: none; z-index: 2">{{ lit.visual }}</p>
+<div class="iml-zt" style="position: absolute; top: 72px; left: 0; padding-left: max(32px, calc((100vw - 1280px) / 2)); pointer-events: none; z-index: 2"><h2 style="margin: 0 0 12px; font-weight: 300; font-size: 44px; line-height: 1.05">Literie</h2><p style="margin: 0; font-size: 17px; color: #DDE3EC; max-width: 22em">Bien dormir, chaque nuit.</p></div>
+<p class="iml-zcap" style="position: absolute; top: 80px; right: 0; padding-right: max(32px, calc((100vw - 1280px) / 2)); margin: 0; font-size: 13px; color: #C3CCDA; max-width: 22em; text-align: right; pointer-events: none; z-index: 2">{{ lit.visual }}</p>
 <div style="position: relative; z-index: 1; flex: 1 1 100%; display: flex; flex-wrap: wrap; padding-left: max(32px, calc((100vw - 1280px) / 2)); padding-right: max(32px, calc((100vw - 1280px) / 2)); box-sizing: border-box">
 <template v-for="b in lit.items">
-<a :href="b.href" @mouseenter="b.enter($event)" @focus="b.enter($event)" :style="`flex: 1 1 300px; display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; padding: 280px 32px 88px 0; box-sizing: border-box; opacity: ${b.opacity}; transition: opacity 300ms ease`">
+<a class="iml-tile" :href="b.href" @mouseenter="b.enter($event)" @focus="b.enter($event)" :style="`flex: 1 1 300px; display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; padding: 280px 32px 88px 0; box-sizing: border-box; opacity: ${b.opacity}; transition: opacity 300ms ease`">
 <template v-if="b.logo"><img :src="b.logo" :alt="b.name" :style="`height: ${b.h}; width: auto; max-width: 100%`"></template>
 <template v-if="b.nologo"><span style="font-size: 40px; font-weight: 300; letter-spacing: 0.16em; line-height: 1.1">{{ b.name }}</span></template>
 <span style="margin-top: 8px; font-size: 13px; color: #C3CCDA; letter-spacing: 0.06em">{{ b.tag }}</span>
@@ -131,11 +148,11 @@ html{scroll-snap-type:y proximity}
 <section id="textile" aria-label="Textile" @mouseleave="tex.reset($event)" :style="`position: relative; overflow: hidden; min-height: min(100vh, 960px); color: #FFFFFF; scroll-snap-align: start; display: flex; flex-wrap: wrap; transition: background-color 450ms ease; background: ${tex.bg}`">
 <template v-for="im in tex.layers"><img :src="im.src" alt="" aria-hidden="true" :style="`position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; opacity: ${im.opacity}; transition: opacity 600ms ease`"></template>
 <div aria-hidden="true" :style="`position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(13, 24, 40, 0.6); opacity: ${tex.veil}; transition: opacity 600ms ease`"></div>
-<div style="position: absolute; top: 72px; left: 0; padding-left: max(32px, calc((100vw - 1280px) / 2)); pointer-events: none; z-index: 2"><h2 style="margin: 0 0 12px; font-weight: 300; font-size: 44px; line-height: 1.05">Textile</h2><p style="margin: 0; font-size: 17px; color: #DDE3EC; max-width: 22em">Des accessoires textiles signés par de grandes maisons.</p></div>
-<p style="position: absolute; top: 80px; right: 0; padding-right: max(32px, calc((100vw - 1280px) / 2)); margin: 0; font-size: 13px; color: #C3CCDA; max-width: 22em; text-align: right; pointer-events: none; z-index: 2">{{ tex.visual }}</p>
+<div class="iml-zt" style="position: absolute; top: 72px; left: 0; padding-left: max(32px, calc((100vw - 1280px) / 2)); pointer-events: none; z-index: 2"><h2 style="margin: 0 0 12px; font-weight: 300; font-size: 44px; line-height: 1.05">Textile</h2><p style="margin: 0; font-size: 17px; color: #DDE3EC; max-width: 22em">Des accessoires textiles signés par de grandes maisons.</p></div>
+<p class="iml-zcap" style="position: absolute; top: 80px; right: 0; padding-right: max(32px, calc((100vw - 1280px) / 2)); margin: 0; font-size: 13px; color: #C3CCDA; max-width: 22em; text-align: right; pointer-events: none; z-index: 2">{{ tex.visual }}</p>
 <div style="position: relative; z-index: 1; flex: 1 1 100%; display: flex; flex-wrap: wrap; padding-left: max(32px, calc((100vw - 1280px) / 2)); padding-right: max(32px, calc((100vw - 1280px) / 2)); box-sizing: border-box">
 <template v-for="b in tex.items">
-<a :href="b.href" @mouseenter="b.enter($event)" @focus="b.enter($event)" :style="`flex: 1 1 420px; display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; padding: 280px 32px 88px 0; box-sizing: border-box; opacity: ${b.opacity}; transition: opacity 300ms ease`">
+<a class="iml-tile" :href="b.href" @mouseenter="b.enter($event)" @focus="b.enter($event)" :style="`flex: 1 1 420px; display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; padding: 280px 32px 88px 0; box-sizing: border-box; opacity: ${b.opacity}; transition: opacity 300ms ease`">
 <template v-if="b.logo"><img :src="b.logo" :alt="b.name" :style="`height: ${b.h}; width: auto; max-width: 100%`"></template>
 <template v-if="b.nologo"><span style="font-size: 40px; font-weight: 300; letter-spacing: 0.16em; line-height: 1.1">{{ b.name }}</span></template>
 <span style="margin-top: 8px; font-size: 13px; color: #C3CCDA; letter-spacing: 0.06em">{{ b.tag }}</span>
@@ -146,8 +163,8 @@ html{scroll-snap-type:y proximity}
 </section>
 
 <section id="climatisation" aria-label="Climatisation" style="position: relative; overflow: hidden; min-height: min(100vh, 960px); color: #FFFFFF; scroll-snap-align: start; display: flex; flex-wrap: wrap; transition: background-color 450ms ease; background: #1D3A4F">
-<p style="position: absolute; bottom: 40px; right: 0; padding-right: max(32px, calc((100vw - 1280px) / 2)); margin: 0; font-size: 13px; color: #C3CCDA; max-width: 24em; text-align: right">Visuel climatisation, 2560 × 1080 : à venir</p>
-<div style="flex: 1 1 100%; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding: 120px 32px; padding-left: max(32px, calc((100vw - 1280px) / 2)); box-sizing: border-box">
+<img src="assets/article-clim.jpg" alt="" aria-hidden="true" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover"><div aria-hidden="true" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(90deg, rgba(13,24,40,0.8) 0%, rgba(13,24,40,0.2) 70%)"></div>
+<div style="position: relative; z-index: 1; flex: 1 1 100%; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding: 96px 32px; padding-left: max(32px, calc((100vw - 1280px) / 2)); box-sizing: border-box">
 <p style="margin: 0 0 24px; font-size: 15px; letter-spacing: 0.16em; color: #C8A97E">BIENTÔT</p>
 <h2 style="margin: 0 0 20px; font-weight: 300; font-size: 64px; line-height: 1.05">Climatisation</h2>
 <p style="margin: 0; font-size: 20px; color: #DDE3EC; max-width: 24em">Un nouvel univers en préparation, pour rester au frais en toute saison.</p>
@@ -157,8 +174,8 @@ html{scroll-snap-type:y proximity}
 <section id="licences" aria-label="Licences" @mouseleave="lic.reset($event)" :style="`position: relative; overflow: hidden; min-height: min(100vh, 960px); color: #FFFFFF; scroll-snap-align: start; display: flex; flex-wrap: wrap; transition: background-color 450ms ease; background: ${lic.bg}`">
 <template v-for="im in lic.layers"><img :src="im.src" alt="" aria-hidden="true" :style="`position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; opacity: ${im.opacity}; transition: opacity 600ms ease`"></template>
 <div aria-hidden="true" :style="`position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(13, 24, 40, 0.6); opacity: ${lic.veil}; transition: opacity 600ms ease`"></div>
-<div style="position: absolute; top: 72px; left: 0; padding-left: max(32px, calc((100vw - 1280px) / 2)); pointer-events: none; z-index: 2"><h2 style="margin: 0 0 12px; font-weight: 300; font-size: 44px; line-height: 1.05">Licences</h2><p style="margin: 0; font-size: 17px; color: #DDE3EC; max-width: 22em">De grandes maisons nous confient leurs collections.</p></div>
-<p style="position: absolute; bottom: 40px; left: 0; padding-left: max(32px, calc((100vw - 1280px) / 2)); margin: 0; font-size: 13px; color: #C3CCDA; max-width: 24em; pointer-events: none; z-index: 1">{{ lic.visual }}</p>
+<div class="iml-zt" style="position: absolute; top: 72px; left: 0; padding-left: max(32px, calc((100vw - 1280px) / 2)); pointer-events: none; z-index: 2"><h2 style="margin: 0 0 12px; font-weight: 300; font-size: 44px; line-height: 1.05">Licences</h2><p style="margin: 0; font-size: 17px; color: #DDE3EC; max-width: 22em">De grandes maisons nous confient leurs collections.</p></div>
+<p class="iml-zcap" style="position: absolute; bottom: 40px; left: 0; padding-left: max(32px, calc((100vw - 1280px) / 2)); margin: 0; font-size: 13px; color: #C3CCDA; max-width: 24em; pointer-events: none; z-index: 1">{{ lic.visual }}</p>
 <div style="flex: 1 1 420px"></div>
 <div style="position: relative; z-index: 1; flex: 1 1 420px; display: flex; flex-direction: column; justify-content: center; gap: 4px; padding: 120px 0 100px 48px; padding-right: max(32px, calc((100vw - 1280px) / 2)); box-sizing: border-box">
 <template v-for="b in lic.items">
@@ -180,7 +197,7 @@ html{scroll-snap-type:y proximity}
 <div><p style="margin: 0 0 14px; color: #FFFFFF; font-weight: 500"><a href="groupe.html">Le Groupe</a></p><p style="margin: 0 0 8px"><a href="groupe.html#qui">Qui sommes-nous</a></p><p style="margin: 0 0 8px"><a href="groupe.html#direction">Le mot de la direction</a></p><p style="margin: 0 0 8px"><a href="groupe.html#histoire">Notre histoire</a></p></div>
 <div><p style="margin: 0 0 14px; color: #FFFFFF; font-weight: 500"><a href="engagements.html">Nos engagements</a></p><p style="margin: 0 0 8px"><a href="engagements.html#demarche">Notre démarche</a></p><p style="margin: 0 0 8px"><a href="engagements.html#valeurs">Nos valeurs</a></p><p style="margin: 0 0 8px"><a href="engagements.html#engagements">Nos engagements</a></p></div>
 <div><p style="margin: 0 0 14px; color: #FFFFFF; font-weight: 500"><a href="equipes.html">Nos équipes</a></p><p style="margin: 0 0 8px"><a href="equipes.html#interlocuteurs">Vos interlocuteurs</a></p><p style="margin: 0 0 8px"><a href="equipes.html#departements">Nos départements</a></p><p style="margin: 0 0 8px"><a href="equipes.html#rejoindre">Nous rejoindre</a></p></div>
-<div><p style="margin: 0 0 14px; color: #FFFFFF; font-weight: 500"><a href="marques.html">Nos marques</a></p><p style="margin: 0 0 8px"><a href="marques.html#bagagerie">Bagagerie</a></p><p style="margin: 0 0 8px"><a href="marques.html#parfumerie">Parfumerie</a></p><p style="margin: 0 0 8px"><a href="marques.html#epcs">EPCS</a></p><p style="margin: 0 0 8px"><a href="marques.html#xwater">X-Water</a></p><p style="margin: 0 0 8px"><a href="marques.html#literie">Literie</a></p><p style="margin: 0 0 8px"><a href="marques.html#textile">Textile</a></p><p style="margin: 0 0 8px"><a href="marques.html#climatisation">Climatisation</a></p><p style="margin: 0 0 8px"><a href="marques.html#licences">Licences</a></p></div>
+<div><p style="margin: 0 0 14px; color: #FFFFFF; font-weight: 500"><a href="marques.html">Nos marques</a></p><p style="margin: 0 0 8px"><a href="toutes-nos-marques.html">De A à Z</a></p><p style="margin: 0 0 8px"><a href="marques.html#bagagerie">Bagagerie</a></p><p style="margin: 0 0 8px"><a href="marques.html#epcs">EPCS</a></p><p style="margin: 0 0 8px"><a href="marques.html#xwater">X-Water</a></p><p style="margin: 0 0 8px"><a href="marques.html#parfumerie">Parfumerie</a></p><p style="margin: 0 0 8px"><a href="marques.html#literie">Literie</a></p><p style="margin: 0 0 8px"><a href="marques.html#textile">Textile</a></p><p style="margin: 0 0 8px"><a href="marques.html#climatisation">Climatisation</a></p><p style="margin: 0 0 8px"><a href="marques.html#licences">Licences</a></p></div>
 <div><p style="margin: 0 0 14px; color: #FFFFFF; font-weight: 500"><a href="actualites.html">Actualités</a></p><p style="margin: 0 0 8px"><a href="actualites.html#articles">Tous les articles</a></p></div>
 <div><p style="margin: 0 0 14px; color: #FFFFFF; font-weight: 500">Contact</p><p style="margin: 0 0 8px">50 rue Raynouard<br>75016 Paris</p><p style="margin: 0 0 8px"><a href="mailto:contact@imlgroup.fr">contact@imlgroup.fr</a></p><p style="margin: 0"><a href="https://www.linkedin.com">LinkedIn</a></p></div>
 </div>
@@ -256,9 +273,9 @@ const epcs = this.zone('epcs', [
 { id: 'xlumix', href: 'marque-xlumix.html', name: 'X-LUMIX', logo: 'assets/xlumix-blanc.svg', h: '44px', line: 'Des appareils simples et efficaces pour toute la maison', bg: '#1A1A1A', img: 'assets/banniere-xlumix.jpg' }
 ], '#183C45', '');
 const lit = this.zone('lit', [
-{ id: 'lumea', href: 'marque-lumea.html', name: 'LUMEA', logo: 'assets/lumea-blanc.svg', h: '60px', line: 'Des nuits plus douces, pour toute la famille', bg: '#22324F', visual: V('Lumea literie') },
-{ id: 'morphea', href: 'licence-morphea.html', name: 'MORPHEA', logo: 'assets/morphea-blanc.png', h: '48px', tag: 'SOUS LICENCE', line: 'Le confort d\u2019un sommeil réparateur', bg: '#2C2F4A', visual: V('Morphea') },
-{ id: 'maxims', href: 'licence-maxims.html', name: 'MAXIM\u2019S', logo: 'assets/maxims-blanc.png', h: '72px', tag: 'SOUS LICENCE', line: 'L\u2019élégance parisienne, jusque dans la chambre', bg: '#3E2F45', visual: V('Maxim\u2019s literie') }
+{ id: 'maxims', href: 'licence-maxims.html', name: 'MAXIM\u2019S', logo: 'assets/maxims-blanc.png', h: '72px', tag: 'SOUS LICENCE', line: 'L\u2019élégance parisienne, jusque dans la chambre', bg: '#3E2F45', img: 'assets/univers-literie.jpg' },
+{ id: 'lumea', href: 'marque-lumea.html', name: 'LUMEA', logo: 'assets/lumea-blanc.svg', h: '60px', line: 'Des nuits plus douces, pour toute la famille', bg: '#22324F', img: 'assets/univers-literie.jpg' },
+{ id: 'morphea', href: 'licence-morphea.html', name: 'MORPHEA', logo: 'assets/morphea-blanc.png', h: '48px', tag: 'SOUS LICENCE', line: 'Le confort d\u2019un sommeil réparateur', bg: '#2C2F4A', img: 'assets/univers-literie.jpg' }
 ], '#22283F', '');
 const tex = this.zone('tex', [
 { id: 'cardin', href: 'licence-pierrecardin.html', name: 'PIERRE CARDIN', logo: 'assets/pierrecardin-blanc.png', h: '72px', tag: 'SOUS LICENCE', line: 'L\u2019allure intemporelle d\u2019une grande maison', bg: '#3B3A55', img: 'assets/m-tex-cardin.jpg', visual: V('Pierre Cardin textile') },
@@ -268,8 +285,8 @@ const lic = this.zone('lic', [
 { id: 'cardin', href: 'licence-pierrecardin.html', name: 'PIERRE CARDIN', logo: 'assets/pierrecardin-blanc.png', line: 'Bagagerie, maroquinerie, textile', bg: '#3B3A55', img: 'assets/m-tex-cardin.jpg', visual: 'Illustration Pierre Cardin, 2560 × 1080 : produits sur la moitié gauche' },
 { id: 'nafnaf', href: 'licence-nafnaf.html', name: 'NAF NAF', logo: 'assets/nafnaf-blanc.png', line: 'Bagagerie, maroquinerie, textile', bg: '#493A4C', img: 'assets/m-tex-nafnaf.jpg', visual: 'Illustration Naf Naf, 2560 × 1080 : produits sur la moitié gauche' },
 { id: 'kitty', href: 'licence-hellokitty.html', name: 'HELLO KITTY', logo: 'assets/hellokitty-t.png', line: 'Bagagerie', bg: '#553C55', img: 'assets/m-hellokitty.jpg', visual: 'Illustration Hello Kitty, 2560 × 1080 : produits sur la moitié gauche' },
-{ id: 'maxims', href: 'licence-maxims.html', name: 'MAXIM\u2019S', logo: 'assets/maxims-blanc.png', line: 'Parfumerie, literie', bg: '#3E2F45', visual: 'Illustration Maxim\u2019s, 2560 × 1080 : produits sur la moitié gauche' },
-{ id: 'morphea', href: 'licence-morphea.html', name: 'MORPHEA', logo: 'assets/morphea-blanc.png', line: 'Literie', bg: '#2C2F4A', visual: 'Illustration Morphea, 2560 × 1080 : produits sur la moitié gauche' }
+{ id: 'maxims', href: 'licence-maxims.html', name: 'MAXIM\u2019S', logo: 'assets/maxims-blanc.png', line: 'Parfumerie, literie', bg: '#3E2F45', img: 'assets/univers-literie.jpg' },
+{ id: 'morphea', href: 'licence-morphea.html', name: 'MORPHEA', logo: 'assets/morphea-blanc.png', line: 'Literie', bg: '#2C2F4A', img: 'assets/univers-literie.jpg' }
 ], '#2A2F45', '');
 const HV = [
 { id: 'bagagerie', src: 'assets/univers-bagagerie.mp4', poster: 'assets/univers-bagagerie.jpg' },

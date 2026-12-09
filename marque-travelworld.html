@@ -6,7 +6,7 @@
 <title>Travel World, IML Group</title>
 <link rel="icon" href="assets/logo-iml.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&amp;family=Newsreader:ital,opsz,wght@1,6..72,300;1,6..72,400&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&amp;family=Jost:wght@300;400;500&amp;family=Newsreader:ital,opsz,wght@1,6..72,300;1,6..72,400&amp;display=swap" rel="stylesheet">
 <style>
 body{margin:0}
 a{color:inherit;text-decoration:none}
@@ -14,6 +14,14 @@ a:hover{color:#C8A97E}
 a:focus-visible{outline:2px solid #C8A97E;outline-offset:3px}
 html{scroll-snap-type:y proximity}
 @media (prefers-reduced-motion: reduce){*{transition:none !important}html{scroll-snap-type:none}}
+h1,h2,h3,.iml-serif{font-family:'Cormorant Garamond',Georgia,serif;font-weight:400 !important;letter-spacing:0.005em}
+h1{line-height:1.02 !important}
+nav[aria-label="Navigation principale"] a{text-transform:uppercase;font-size:12.5px;letter-spacing:0.16em}
+.iml-card img{transition:transform 900ms ease}.iml-card:hover img{transform:scale(1.04)}
+@keyframes iml-defile{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.iml-defile{animation:iml-defile 50s linear infinite}.iml-defile:hover{animation-play-state:paused}
+@media (max-width: 760px){h1{font-size:46px !important}h2{font-size:34px !important}.iml-tile{padding-top:56px !important;padding-bottom:40px !important}.iml-zt{position:static !important;flex:1 1 100% !important;padding:64px 24px 0 !important}.iml-zcap{display:none !important}.iml-sec{padding-top:72px !important;padding-bottom:72px !important}}
+@media (prefers-reduced-motion: reduce){.iml-defile{animation:none}}
 </style>
 <style>[v-cloak]{display:none}</style>
 </head>
@@ -45,7 +53,7 @@ html{scroll-snap-type:y proximity}
 </section>
 
 <section>
-<div style="max-width: 1280px; margin: 0 auto; padding: 140px 32px; display: flex; flex-wrap: wrap; gap: 72px">
+<div class="iml-sec" style="max-width: 1280px; margin: 0 auto; padding: 104px 32px; display: flex; flex-wrap: wrap; gap: 72px">
 <h2 style="flex: 1 1 300px; margin: 0; font-weight: 300; font-size: 44px; line-height: 1.15">La marque</h2>
 <div style="flex: 2 1 560px; min-width: 0; max-width: 720px">
 <p style="margin: 0 0 28px; font-size: 24px; line-height: 1.5">Travel World équipe les familles et les explorateurs de bagages pratiques, colorés et faits pour l’aventure.</p>
@@ -56,7 +64,7 @@ html{scroll-snap-type:y proximity}
 </section>
 
 <section id="collections" style="background: #EDF0F4">
-<div style="max-width: 1280px; margin: 0 auto; padding: 140px 32px">
+<div class="iml-sec" style="max-width: 1280px; margin: 0 auto; padding: 104px 32px">
 <h2 style="margin: 0 0 80px; font-weight: 300; font-size: 44px; line-height: 1.15">Nos collections</h2>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(440px, 1fr)); gap: 80px 48px">
 <article><img src="assets/c-travelworld-erge.jpg" alt="Collection Erge" loading="lazy" style="display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: #DCE2EA"><h3 style="margin: 28px 0 6px; font-size: 28px; font-weight: 300">Erge</h3><p style="margin: 0; color: #56627A; font-size: 17px; max-width: 30em">Orange sable, pour les grands espaces et les horizons désertiques.</p></article><article><img src="assets/c-travelworld-meridian.jpg" alt="Collection Meridian" loading="lazy" style="display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: #DCE2EA"><h3 style="margin: 28px 0 6px; font-size: 28px; font-weight: 300">Meridian</h3><p style="margin: 0; color: #56627A; font-size: 17px; max-width: 30em">Coques crème et roues orange, l’esprit des côtes californiennes.</p></article><article><img src="assets/c-travelworld-ripple.jpg" alt="Collection Ripple" loading="lazy" style="display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: #DCE2EA"><h3 style="margin: 28px 0 6px; font-size: 28px; font-weight: 300">Ripple</h3><p style="margin: 0; color: #56627A; font-size: 17px; max-width: 30em">Bleu marine aux reliefs ondulés, inspiré du mouvement des vagues.</p></article><article><img src="assets/c-travelworld-roots.jpg" alt="Collection Roots" loading="lazy" style="display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: #DCE2EA"><h3 style="margin: 28px 0 6px; font-size: 28px; font-weight: 300">Roots</h3><p style="margin: 0; color: #56627A; font-size: 17px; max-width: 30em">Une teinte naturelle et des lignes douces, au plus près de la nature.</p></article><article><img src="assets/c-travelworld-skyline.jpg" alt="Collection Skyline" loading="lazy" style="display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: #DCE2EA"><h3 style="margin: 28px 0 6px; font-size: 28px; font-weight: 300">Skyline</h3><p style="margin: 0; color: #56627A; font-size: 17px; max-width: 30em">Le fuchsia urbain des escapades dans les grandes capitales.</p></article><article><img src="assets/c-travelworld-strata.jpg" alt="Collection Strata" loading="lazy" style="display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: #DCE2EA"><h3 style="margin: 28px 0 6px; font-size: 28px; font-weight: 300">Strata</h3><p style="margin: 0; color: #56627A; font-size: 17px; max-width: 30em">Vert olive et coques texturées, pour les randonneurs du monde.</p></article><article><img src="assets/c-travelworld-summit.jpg" alt="Collection Summit" loading="lazy" style="display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: #DCE2EA"><h3 style="margin: 28px 0 6px; font-size: 28px; font-weight: 300">Summit</h3><p style="margin: 0; color: #56627A; font-size: 17px; max-width: 30em">Le sac de voyage des sommets et des lacs de montagne.</p></article>
@@ -65,7 +73,7 @@ html{scroll-snap-type:y proximity}
 </section>
 
 <section style="background: #14243B; color: #FFFFFF">
-<div style="max-width: 1280px; margin: 0 auto; padding: 120px 32px; display: flex; flex-wrap: wrap; gap: 56px 72px; justify-content: space-between; align-items: flex-end">
+<div class="iml-sec" style="max-width: 1280px; margin: 0 auto; padding: 96px 32px; display: flex; flex-wrap: wrap; gap: 56px 72px; justify-content: space-between; align-items: flex-end">
 <div style="flex: 1 1 420px">
 <p style="margin: 0 0 20px; font-size: 15px; color: #A9B4C6">Dans le même univers</p>
 <div style="display: flex; flex-wrap: wrap; gap: 12px 40px"><a href="marque-gyl.html" style="font-size: 22px; font-weight: 300; letter-spacing: 0.12em">GYL</a><a href="marque-murano.html" style="font-size: 22px; font-weight: 300; letter-spacing: 0.12em">MURANO</a><a href="marque-italeri.html" style="font-size: 22px; font-weight: 300; letter-spacing: 0.12em">ITALERI</a><a href="marque-rafale.html" style="font-size: 22px; font-weight: 300; letter-spacing: 0.12em">RAFALE</a></div>
@@ -82,7 +90,7 @@ html{scroll-snap-type:y proximity}
 <div><p style="margin: 0 0 14px; color: #FFFFFF; font-weight: 500"><a href="groupe.html">Le Groupe</a></p><p style="margin: 0 0 8px"><a href="groupe.html#qui">Qui sommes-nous</a></p><p style="margin: 0 0 8px"><a href="groupe.html#direction">Le mot de la direction</a></p><p style="margin: 0 0 8px"><a href="groupe.html#histoire">Notre histoire</a></p></div>
 <div><p style="margin: 0 0 14px; color: #FFFFFF; font-weight: 500"><a href="engagements.html">Nos engagements</a></p><p style="margin: 0 0 8px"><a href="engagements.html#demarche">Notre démarche</a></p><p style="margin: 0 0 8px"><a href="engagements.html#valeurs">Nos valeurs</a></p><p style="margin: 0 0 8px"><a href="engagements.html#engagements">Nos engagements</a></p></div>
 <div><p style="margin: 0 0 14px; color: #FFFFFF; font-weight: 500"><a href="equipes.html">Nos équipes</a></p><p style="margin: 0 0 8px"><a href="equipes.html#interlocuteurs">Vos interlocuteurs</a></p><p style="margin: 0 0 8px"><a href="equipes.html#departements">Nos départements</a></p><p style="margin: 0 0 8px"><a href="equipes.html#rejoindre">Nous rejoindre</a></p></div>
-<div><p style="margin: 0 0 14px; color: #FFFFFF; font-weight: 500"><a href="marques.html">Nos marques</a></p><p style="margin: 0 0 8px"><a href="marques.html#bagagerie">Bagagerie</a></p><p style="margin: 0 0 8px"><a href="marques.html#parfumerie">Parfumerie</a></p><p style="margin: 0 0 8px"><a href="marques.html#epcs">EPCS</a></p><p style="margin: 0 0 8px"><a href="marques.html#xwater">X-Water</a></p><p style="margin: 0 0 8px"><a href="marques.html#literie">Literie</a></p><p style="margin: 0 0 8px"><a href="marques.html#textile">Textile</a></p><p style="margin: 0 0 8px"><a href="marques.html#climatisation">Climatisation</a></p><p style="margin: 0 0 8px"><a href="marques.html#licences">Licences</a></p></div>
+<div><p style="margin: 0 0 14px; color: #FFFFFF; font-weight: 500"><a href="marques.html">Nos marques</a></p><p style="margin: 0 0 8px"><a href="toutes-nos-marques.html">De A à Z</a></p><p style="margin: 0 0 8px"><a href="marques.html#bagagerie">Bagagerie</a></p><p style="margin: 0 0 8px"><a href="marques.html#epcs">EPCS</a></p><p style="margin: 0 0 8px"><a href="marques.html#xwater">X-Water</a></p><p style="margin: 0 0 8px"><a href="marques.html#parfumerie">Parfumerie</a></p><p style="margin: 0 0 8px"><a href="marques.html#literie">Literie</a></p><p style="margin: 0 0 8px"><a href="marques.html#textile">Textile</a></p><p style="margin: 0 0 8px"><a href="marques.html#climatisation">Climatisation</a></p><p style="margin: 0 0 8px"><a href="marques.html#licences">Licences</a></p></div>
 <div><p style="margin: 0 0 14px; color: #FFFFFF; font-weight: 500"><a href="actualites.html">Actualités</a></p><p style="margin: 0 0 8px"><a href="actualites.html#articles">Tous les articles</a></p></div>
 <div><p style="margin: 0 0 14px; color: #FFFFFF; font-weight: 500">Contact</p><p style="margin: 0 0 8px">50 rue Raynouard<br>75016 Paris</p><p style="margin: 0 0 8px"><a href="mailto:contact@imlgroup.fr">contact@imlgroup.fr</a></p><p style="margin: 0"><a href="https://www.linkedin.com">LinkedIn</a></p></div>
 </div>

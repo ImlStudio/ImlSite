@@ -6,7 +6,7 @@
 <title>IML Group, actualités</title>
 <link rel="icon" href="assets/logo-iml.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&amp;family=Newsreader:ital,opsz,wght@1,6..72,300;1,6..72,400&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&amp;family=Jost:wght@300;400;500&amp;family=Newsreader:ital,opsz,wght@1,6..72,300;1,6..72,400&amp;display=swap" rel="stylesheet">
 <style>
 body{margin:0}
 a{color:inherit;text-decoration:none}
@@ -14,6 +14,14 @@ a:hover{color:#C8A97E}
 a:focus-visible{outline:2px solid #C8A97E;outline-offset:3px}
 html{scroll-snap-type:y proximity}
 @media (prefers-reduced-motion: reduce){*{transition:none !important}html{scroll-snap-type:none}}
+h1,h2,h3,.iml-serif{font-family:'Cormorant Garamond',Georgia,serif;font-weight:400 !important;letter-spacing:0.005em}
+h1{line-height:1.02 !important}
+nav[aria-label="Navigation principale"] a{text-transform:uppercase;font-size:12.5px;letter-spacing:0.16em}
+.iml-card img{transition:transform 900ms ease}.iml-card:hover img{transform:scale(1.04)}
+@keyframes iml-defile{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.iml-defile{animation:iml-defile 50s linear infinite}.iml-defile:hover{animation-play-state:paused}
+@media (max-width: 760px){h1{font-size:46px !important}h2{font-size:34px !important}.iml-tile{padding-top:56px !important;padding-bottom:40px !important}.iml-zt{position:static !important;flex:1 1 100% !important;padding:64px 24px 0 !important}.iml-zcap{display:none !important}.iml-sec{padding-top:72px !important;padding-bottom:72px !important}}
+@media (prefers-reduced-motion: reduce){.iml-defile{animation:none}}
 </style>
 <style>[v-cloak]{display:none}</style>
 </head>
@@ -22,6 +30,7 @@ html{scroll-snap-type:y proximity}
 <div style="font-family: Jost, 'Helvetica Neue', Arial, sans-serif; color: #14243B; background: #FFFFFF; font-weight: 400; font-size: 17px; line-height: 1.6">
 
 <section aria-label="Actualités" style="position: relative; min-height: min(100vh, 640px); background: #1E3150; color: #FFFFFF; display: flex; flex-direction: column; scroll-snap-align: start">
+<img src="assets/univers-bagagerie.jpg" alt="" aria-hidden="true" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover"><div aria-hidden="true" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(180deg, rgba(13,24,40,0.55) 0%, rgba(13,24,40,0.35) 45%, rgba(13,24,40,0.85) 100%)"></div>
 <header style="position: relative; z-index: 2">
 <div style="max-width: 1280px; margin: 0 auto; padding: 20px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
 <a href="index.html" aria-label="IML Group, accueil" style="display: flex; align-items: center"><img src="assets/logo-iml-blanc.png" alt="IML Group" style="height: 60px; width: auto; display: block"></a>
@@ -35,16 +44,15 @@ html{scroll-snap-type:y proximity}
 <a href="mailto:contact@imlgroup.fr" style="border: 1px solid #C8A97E; color: #C8A97E; padding: 12px 26px; font-size: 14px; letter-spacing: 0.06em; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center">Contact</a>
 </div>
 </header>
-<div style="flex: 1; max-width: 1280px; width: 100%; margin: 0 auto; padding: 0 32px 80px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: flex-end">
+<div style="position: relative; z-index: 1; flex: 1; max-width: 1280px; width: 100%; margin: 0 auto; padding: 0 32px 80px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: flex-end">
 <p style="margin: 0 0 20px; font-size: 15px; color: #A9B4C6"><a href="index.html">Accueil</a> / Actualités</p>
 <h1 style="margin: 0 0 24px; font-weight: 300; font-size: 64px; line-height: 1.06; max-width: 15ch">Actualités</h1>
 <p style="margin: 0; font-size: 20px; color: #DDE3EC; max-width: 34em">Les nouvelles du groupe et de nos marques.</p>
 </div>
-<p style="position: absolute; right: 32px; bottom: 32px; margin: 0; font-size: 13px; color: #A9B4C6; max-width: 24em; text-align: right">Visuel ou film d’en-tête, 2560 × 1080 px</p>
 </section>
 
 <section id="articles">
-<div style="max-width: 1280px; margin: 0 auto; padding: 112px 32px 140px">
+<div class="iml-sec" style="max-width: 1280px; margin: 0 auto; padding: 88px 32px 104px">
 
 <article style="display: flex; flex-wrap: wrap; gap: 48px 72px; align-items: center; margin-bottom: 120px">
 <a href="#articles" style="flex: 3 1 520px; display: block"><img src="assets/m-hellokitty.jpg" alt="Valises GYL x Hello Kitty noires et roses" style="display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover"></a>
@@ -90,7 +98,7 @@ html{scroll-snap-type:y proximity}
 <div><p style="margin: 0 0 14px; color: #FFFFFF; font-weight: 500"><a href="groupe.html">Le Groupe</a></p><p style="margin: 0 0 8px"><a href="groupe.html#qui">Qui sommes-nous</a></p><p style="margin: 0 0 8px"><a href="groupe.html#direction">Le mot de la direction</a></p><p style="margin: 0 0 8px"><a href="groupe.html#histoire">Notre histoire</a></p></div>
 <div><p style="margin: 0 0 14px; color: #FFFFFF; font-weight: 500"><a href="engagements.html">Nos engagements</a></p><p style="margin: 0 0 8px"><a href="engagements.html#demarche">Notre démarche</a></p><p style="margin: 0 0 8px"><a href="engagements.html#valeurs">Nos valeurs</a></p><p style="margin: 0 0 8px"><a href="engagements.html#engagements">Nos engagements</a></p></div>
 <div><p style="margin: 0 0 14px; color: #FFFFFF; font-weight: 500"><a href="equipes.html">Nos équipes</a></p><p style="margin: 0 0 8px"><a href="equipes.html#interlocuteurs">Vos interlocuteurs</a></p><p style="margin: 0 0 8px"><a href="equipes.html#departements">Nos départements</a></p><p style="margin: 0 0 8px"><a href="equipes.html#rejoindre">Nous rejoindre</a></p></div>
-<div><p style="margin: 0 0 14px; color: #FFFFFF; font-weight: 500"><a href="marques.html">Nos marques</a></p><p style="margin: 0 0 8px"><a href="marques.html#bagagerie">Bagagerie</a></p><p style="margin: 0 0 8px"><a href="marques.html#parfumerie">Parfumerie</a></p><p style="margin: 0 0 8px"><a href="marques.html#epcs">EPCS</a></p><p style="margin: 0 0 8px"><a href="marques.html#xwater">X-Water</a></p><p style="margin: 0 0 8px"><a href="marques.html#literie">Literie</a></p><p style="margin: 0 0 8px"><a href="marques.html#textile">Textile</a></p><p style="margin: 0 0 8px"><a href="marques.html#climatisation">Climatisation</a></p><p style="margin: 0 0 8px"><a href="marques.html#licences">Licences</a></p></div>
+<div><p style="margin: 0 0 14px; color: #FFFFFF; font-weight: 500"><a href="marques.html">Nos marques</a></p><p style="margin: 0 0 8px"><a href="toutes-nos-marques.html">De A à Z</a></p><p style="margin: 0 0 8px"><a href="marques.html#bagagerie">Bagagerie</a></p><p style="margin: 0 0 8px"><a href="marques.html#epcs">EPCS</a></p><p style="margin: 0 0 8px"><a href="marques.html#xwater">X-Water</a></p><p style="margin: 0 0 8px"><a href="marques.html#parfumerie">Parfumerie</a></p><p style="margin: 0 0 8px"><a href="marques.html#literie">Literie</a></p><p style="margin: 0 0 8px"><a href="marques.html#textile">Textile</a></p><p style="margin: 0 0 8px"><a href="marques.html#climatisation">Climatisation</a></p><p style="margin: 0 0 8px"><a href="marques.html#licences">Licences</a></p></div>
 <div><p style="margin: 0 0 14px; color: #FFFFFF; font-weight: 500"><a href="actualites.html">Actualités</a></p><p style="margin: 0 0 8px"><a href="actualites.html#articles">Tous les articles</a></p></div>
 <div><p style="margin: 0 0 14px; color: #FFFFFF; font-weight: 500">Contact</p><p style="margin: 0 0 8px">50 rue Raynouard<br>75016 Paris</p><p style="margin: 0 0 8px"><a href="mailto:contact@imlgroup.fr">contact@imlgroup.fr</a></p><p style="margin: 0"><a href="https://www.linkedin.com">LinkedIn</a></p></div>
 </div>

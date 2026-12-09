@@ -7,7 +7,7 @@ Le site est servi par GitHub Pages depuis la branche `main`, dossier racine (Set
 
 ## Pages
 - `index.html` : accueil
-- `groupe.html`, `engagements.html`, `equipes.html`, `marques.html`, `actualites.html`
+- `groupe.html`, `engagements.html`, `equipes.html`, `marques.html` (par univers), `toutes-nos-marques.html` (de A à Z), `actualites.html`
 - `marque-*.html` : une page par marque (GYL, Murano, Italeri, Rafale, Travel World, Maison des Parfumeurs, Lumea, X-Water, X-Lumix)
 - `licence-*.html` : une page par licence (Pierre Cardin, Naf Naf, Hello Kitty, Maxim's, Morphea)
 
